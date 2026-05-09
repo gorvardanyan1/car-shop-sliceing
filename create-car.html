@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Car - CarShop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-input-transition {
+            transition: all 0.2s ease-in-out;
+        }
+
+        .form-input-transition:focus {
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+        }
+
+        .custom-file-upload {
+            transition: all 0.3s ease;
+        }
+
+        .custom-file-upload:hover {
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+
+        /* Remove number input spinners */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none;
+            appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="text-2xl font-bold text-primary">CarShop</a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <button id="darkModeToggle" class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 md:p-8">
+                <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Add New Car</h1>
+                
+                <form class="space-y-8">
+                    <!-- Basic Information -->
+                    <div class="space-y-6">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Basic Information</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Brand</label>
+                                <select class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20">
+                                    <option value="">Select Brand</option>
+                                    <option value="bmw">BMW</option>
+                                    <option value="mercedes">Mercedes</option>
+                                    <option value="audi">Audi</option>
+                                    <option value="toyota">Toyota</option>
+                                    <option value="honda">Honda</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Model</label>
+                                <input type="text" class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20" placeholder="e.g., M4 Competition">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Year</label>
+                                <input type="number" min="1900" max="2025" class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20" placeholder="2023">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Price ($)</label>
+                                <input type="number" class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20" placeholder="84900">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Specifications -->
+                    <div class="space-y-6">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Technical Specifications</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Drive Type</label>
+                                <select class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20">
+                                    <option value="">Select Drive Type</option>
+                                    <option value="awd">AWD (All-Wheel Drive)</option>
+                                    <option value="fwd">FWD (Front-Wheel Drive)</option>
+                                    <option value="rwd">RWD (Rear-Wheel Drive)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Transmission</label>
+                                <select class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20">
+                                    <option value="">Select Transmission</option>
+                                    <option value="automatic">Automatic</option>
+                                    <option value="manual">Manual</option>
+                                    <option value="robot">Robotic</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Horsepower</label>
+                                <input type="number" class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20" placeholder="503">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Mileage</label>
+                                <input type="number" class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20" placeholder="15000">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="space-y-6">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Features</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <label class="flex items-center space-x-3 text-gray-700 dark:text-gray-300">
+                                <input type="checkbox" class="form-checkbox rounded text-primary focus:ring-primary">
+                                <span>Heated Seats</span>
+                            </label>
+                            <label class="flex items-center space-x-3 text-gray-700 dark:text-gray-300">
+                                <input type="checkbox" class="form-checkbox rounded text-primary focus:ring-primary">
+                                <span>Navigation System</span>
+                            </label>
+                            <label class="flex items-center space-x-3 text-gray-700 dark:text-gray-300">
+                                <input type="checkbox" class="form-checkbox rounded text-primary focus:ring-primary">
+                                <span>Bluetooth</span>
+                            </label>
+                            <label class="flex items-center space-x-3 text-gray-700 dark:text-gray-300">
+                                <input type="checkbox" class="form-checkbox rounded text-primary focus:ring-primary">
+                                <span>Backup Camera</span>
+                            </label>
+                            <label class="flex items-center space-x-3 text-gray-700 dark:text-gray-300">
+                                <input type="checkbox" class="form-checkbox rounded text-primary focus:ring-primary">
+                                <span>Sunroof</span>
+                            </label>
+                            <label class="flex items-center space-x-3 text-gray-700 dark:text-gray-300">
+                                <input type="checkbox" class="form-checkbox rounded text-primary focus:ring-primary">
+                                <span>Premium Audio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Images -->
+                    <div class="space-y-6">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Images</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Main Image</label>
+                                <div class="custom-file-upload flex items-center justify-center w-full h-32 px-4 transition bg-white dark:bg-gray-700 border-2 border-gray-300 dark:border-gray-600 border-dashed rounded-lg appearance-none cursor-pointer hover:border-primary/50 focus:outline-none">
+                                    <span class="flex items-center space-x-2">
+                                        <i class="fas fa-cloud-upload-alt text-gray-400"></i>
+                                        <span class="text-sm text-gray-500 dark:text-gray-400">Click to upload main image</span>
+                                    </span>
+                                    <input type="file" class="hidden" accept="image/*">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Additional Images</label>
+                                <div class="custom-file-upload flex items-center justify-center w-full h-32 px-4 transition bg-white dark:bg-gray-700 border-2 border-gray-300 dark:border-gray-600 border-dashed rounded-lg appearance-none cursor-pointer hover:border-primary/50 focus:outline-none">
+                                    <span class="flex items-center space-x-2">
+                                        <i class="fas fa-images text-gray-400"></i>
+                                        <span class="text-sm text-gray-500 dark:text-gray-400">Click to upload additional images</span>
+                                    </span>
+                                    <input type="file" class="hidden" accept="image/*" multiple>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="space-y-6">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Description</h2>
+                        <div>
+                            <textarea rows="4" class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20" placeholder="Enter detailed description of the car..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="space-y-6">
+                        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Contact Information</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone Number</label>
+                                <input type="tel" class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20" placeholder="+1 (555) 123-4567">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                                <input type="email" class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20" placeholder="your@email.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary text-white py-3 rounded-lg hover:opacity-90 transition-all flex items-center justify-center space-x-2">
+                            <i class="fas fa-plus"></i>
+                            <span>Add Car</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Dark mode toggle with localStorage
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+        const darkIcon = darkModeToggle.querySelector('i');
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            html.classList.add('dark');
+            darkIcon.classList.remove('fa-moon');
+            darkIcon.classList.add('fa-sun');
+        }
+
+        // Toggle dark mode
+        darkModeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('darkMode', isDark);
+            
+            // Toggle icon
+            if (isDark) {
+                darkIcon.classList.remove('fa-moon');
+                darkIcon.classList.add('fa-sun');
+            } else {
+                darkIcon.classList.remove('fa-sun');
+                darkIcon.classList.add('fa-moon');
+            }
+        });
+
+        // File upload preview
+        const fileInputs = document.querySelectorAll('input[type="file"]');
+        fileInputs.forEach(input => {
+            input.addEventListener('change', function() {
+                const container = this.parentElement;
+                const textSpan = container.querySelector('span:last-child');
+                if (this.files.length > 0) {
+                    if (this.multiple) {
+                        textSpan.textContent = `${this.files.length} files selected`;
+                    } else {
+                        textSpan.textContent = this.files[0].name;
+                    }
+                    container.classList.add('border-primary');
+                } else {
+                    textSpan.textContent = this.multiple ? 'Click to upload additional images' : 'Click to upload main image';
+                    container.classList.remove('border-primary');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

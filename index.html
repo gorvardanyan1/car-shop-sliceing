@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarSocial - Buy & Sell Cars</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .custom-shape-divider-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .custom-shape-divider-bottom svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 150px;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <!-- Navbar -->
+    <nav class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo and primary nav -->
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="#" class="text-2xl font-bold text-primary dark:text-white flex items-center">
+                            <i class="fas fa-car-side mr-2 animate-float"></i>
+                            <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">CarSocial</span>
+                        </a>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a href="#" class="border-primary text-gray-900 dark:text-white inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium hover:text-primary transition-colors">
+                            Home
+                        </a>
+                        <a href="archive.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+                            Car Archive
+                        </a>
+                        <a href="live-auctions.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+                            Live Auctions
+                        </a>
+                        <a href="payments.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+                            Payments
+                        </a>
+                        <a href="master-company.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+                            Master Company
+                        </a>
+                        <a href="#" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+                            About Us
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="flex-1 flex items-center justify-center px-2 lg:ml-6 lg:justify-end">
+                    <div class="max-w-lg w-full lg:max-w-xs">
+                        <label for="search" class="sr-only">Search</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fas fa-search text-gray-400"></i>
+                            </div>
+                            <input id="search" name="search" class="block w-full pl-10 pr-3 py-2 border border-gray-300 dark:border-gray-600 rounded-full leading-5 bg-white/80 dark:bg-gray-700/80 backdrop-blur-sm placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all sm:text-sm" placeholder="Search cars..." type="search" autocomplete="off">
+                            <!-- Search Suggestions Dropdown -->
+                            <div id="searchSuggestions" class="hidden absolute left-0 right-0 mt-2 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden z-50">
+                                <div class="p-2">
+                                    <div class="text-xs font-semibold text-gray-500 dark:text-gray-400 px-3 py-2">Suggestions</div>
+                                    <div class="divide-y divide-gray-200 dark:divide-gray-700">
+                                        <a href="archive.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group">
+                                            <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                                                <i class="fas fa-car-side"></i>
+                                            </div>
+                                            <div class="min-w-0 flex-1">
+                                                <p class="text-sm font-medium text-gray-900 dark:text-white">BMW M4 Competition</p>
+                                                <p class="text-xs text-gray-500 dark:text-gray-400">2023 • 15,000 km • $85,000</p>
+                                            </div>
+                                            <i class="fas fa-arrow-right text-gray-400 group-hover:text-primary transition-colors text-xs"></i>
+                                        </a>
+                                        <a href="archive.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group">
+                                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
+                                                <i class="fas fa-bolt"></i>
+                                            </div>
+                                            <div class="min-w-0 flex-1">
+                                                <p class="text-sm font-medium text-gray-900 dark:text-white">Mercedes-AMG GT</p>
+                                                <p class="text-xs text-gray-500 dark:text-gray-400">2022 • 8,500 km • $95,000</p>
+                                            </div>
+                                            <i class="fas fa-arrow-right text-gray-400 group-hover:text-primary transition-colors text-xs"></i>
+                                        </a>
+                                        <a href="archive.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group">
+                                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center group-hover:bg-amber-500/20 transition-colors">
+                                                <i class="fas fa-crown"></i>
+                                            </div>
+                                            <div class="min-w-0 flex-1">
+                                                <p class="text-sm font-medium text-gray-900 dark:text-white">Porsche 911 Carrera</p>
+                                                <p class="text-xs text-gray-500 dark:text-gray-400">2023 • 5,200 km • $135,000</p>
+                                            </div>
+                                            <i class="fas fa-arrow-right text-gray-400 group-hover:text-primary transition-colors text-xs"></i>
+                                        </a>
+                                        <a href="archive.html" class="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors group">
+                                            <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center group-hover:bg-rose-500/20 transition-colors">
+                                                <i class="fas fa-gauge-high"></i>
+                                            </div>
+                                            <div class="min-w-0 flex-1">
+                                                <p class="text-sm font-medium text-gray-900 dark:text-white">Audi RS7 Sportback</p>
+                                                <p class="text-xs text-gray-500 dark:text-gray-400">2023 • 12,000 km • $118,000</p>
+                                            </div>
+                                            <i class="fas fa-arrow-right text-gray-400 group-hover:text-primary transition-colors text-xs"></i>
+                                        </a>
+                                    </div>
+                                    <div class="mt-2 pt-2 border-t border-gray-200 dark:border-gray-700">
+                                        <a href="archive.html" class="block w-full text-center text-sm font-medium text-primary hover:text-secondary transition-colors py-2">See all results</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side buttons -->
+                <div class="flex items-center">
+                    <button id="darkModeToggle" class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary focus:outline-none transition-colors">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    <div class="hidden md:flex md:items-center md:space-x-4 ml-4">
+                        <a href="signin.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Sign In</a>
+                        <a href="signup.html" class="bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white px-6 py-2 rounded-full text-sm font-medium transition-all shadow-lg hover:shadow-xl">Sign Up</a>
+                    </div>
+                    <!-- Mobile menu button -->
+                    <div class="flex items-center sm:hidden ml-4">
+                        <button id="mobileMenuBtn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-primary focus:outline-none transition-colors" aria-expanded="false">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden sm:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md">
+                <a href="#" class="bg-primary text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="archive.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Car Archive</a>
+                <a href="live-auctions.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Live Auctions</a>
+                <a href="payments.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Payments</a>
+                <a href="master-company.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Master Company</a>
+                <a href="#" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">About Us</a>
+                <a href="signin.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Sign In</a>
+                <a href="signup.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        <!-- Hero Section -->
+        <div class="relative bg-white dark:bg-gray-800">
+            <div class="grid lg:grid-cols-2">
+                <!-- Text Content -->
+                <div class="px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 max-w-2xl mx-auto">
+                    <div class="text-center lg:text-left">
+                        <h1 class="text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white sm:text-5xl md:text-6xl">
+                            <span class="block">Find Your Dream Car</span>
+                            <span class="block text-primary mt-2">at the Best Price</span>
+                        </h1>
+                        <p class="mt-6 text-base text-gray-500 dark:text-gray-300 sm:text-lg md:text-xl">
+                            Join our community of car enthusiasts. Buy, sell, and discover amazing deals on both new and used cars.
+                        </p>
+                        <div class="mt-8 flex flex-col sm:flex-row justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                            <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all shadow-lg hover:shadow-xl md:py-4 md:text-lg md:px-10">
+                                Browse Cars
+                            </a>
+                            <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 border-2 border-primary text-base font-medium rounded-full text-primary hover:bg-primary hover:text-white dark:text-white transition-all md:py-4 md:text-lg md:px-10">
+                                Sell Your Car
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image -->
+                <div class="relative h-64 sm:h-72 md:h-96 lg:h-full">
+                    <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1500&q=80" alt="Luxury car">
+                </div>
+            </div>
+        </div>
+
+        <section class="py-14 sm:py-16 bg-gradient-to-b from-white via-gray-50 to-white dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 relative overflow-hidden">
+            <div class="absolute -top-28 left-1/2 -translate-x-1/2 w-[38rem] h-[38rem] rounded-full bg-primary/10 blur-3xl"></div>
+            <div class="absolute -bottom-28 -left-24 w-[34rem] h-[34rem] rounded-full bg-indigo-500/10 blur-3xl"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="flex flex-col items-center text-center mb-10 sm:mb-12">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 dark:bg-gray-800/70 backdrop-blur-md border border-gray-200/70 dark:border-gray-700/70 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span class="text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200">Trending now</span>
+                    </div>
+                    <h2 class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white">Most Popular Brands</h2>
+                    <p class="mt-3 text-base sm:text-lg text-gray-600 dark:text-gray-300 max-w-2xl">Explore top-rated brands trusted by buyers worldwide</p>
+                    <div class="mt-6">
+                        <a href="archive.html" class="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all shadow-lg hover:shadow-xl">
+                            Browse by Brand
+                            <i class="fas fa-chevron-right ml-2 text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+                    <a href="archive.html" class="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-gray-900/70 backdrop-blur-md shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900">
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-primary/15 via-transparent to-secondary/15"></div>
+                        <div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-primary/10 blur-2xl group-hover:bg-primary/20 transition-colors"></div>
+                        <div class="p-6 lg:p-7 relative h-full flex flex-col">
+                            <div class="flex items-start justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-14 h-14 rounded-2xl bg-white dark:bg-gray-950 flex items-center justify-center shadow-md ring-1 ring-gray-200/80 dark:ring-gray-700/70 group-hover:scale-[1.02] transition-transform">
+                                        <img class="h-7 w-7 dark:hidden" src="https://cdn.simpleicons.org/mercedes/111827" alt="Mercedes logo">
+                                        <img class="h-7 w-7 hidden dark:block" src="https://cdn.simpleicons.org/mercedes/ffffff" alt="Mercedes logo">
+                                    </div>
+                                    <div>
+                                        <div class="text-lg font-bold text-gray-900 dark:text-white">Mercedes</div>
+                                        <div class="text-sm text-gray-600 dark:text-gray-400">Luxury • Performance</div>
+                                    </div>
+                                </div>
+                                <div class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-500/20">Hot</div>
+                            </div>
+
+                            <div class="mt-5">
+                                <div class="text-xs font-semibold text-gray-500 dark:text-gray-400">Popular models</div>
+                                <div class="mt-2 flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">C‑Class</span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">E‑Class</span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">GLE</span>
+                                </div>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary ring-1 ring-primary/20">
+                                        <i class="fas fa-bolt text-[10px]"></i>
+                                        Hybrid
+                                    </span>
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-500/20">
+                                        <i class="fas fa-gauge-high text-[10px]"></i>
+                                        AMG
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 flex items-center justify-between mt-auto pt-6">
+                                <span class="text-sm font-semibold text-primary group-hover:text-secondary transition-colors">Explore Mercedes</span>
+                                <span class="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary/15 transition-colors">
+                                    <i class="fas fa-arrow-right text-sm"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="archive.html" class="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-gray-900/70 backdrop-blur-md shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900">
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-sky-500/15 via-transparent to-indigo-600/15"></div>
+                        <div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-sky-500/10 blur-2xl group-hover:bg-sky-500/20 transition-colors"></div>
+                        <div class="p-6 lg:p-7 relative h-full flex flex-col">
+                            <div class="flex items-start justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-14 h-14 rounded-2xl bg-white dark:bg-gray-950 flex items-center justify-center shadow-md ring-1 ring-gray-200/80 dark:ring-gray-700/70 group-hover:scale-[1.02] transition-transform">
+                                        <img class="h-7 w-7 dark:hidden" src="https://cdn.simpleicons.org/bmw/111827" alt="BMW logo">
+                                        <img class="h-7 w-7 hidden dark:block" src="https://cdn.simpleicons.org/bmw/ffffff" alt="BMW logo">
+                                    </div>
+                                    <div>
+                                        <div class="text-lg font-bold text-gray-900 dark:text-white">BMW</div>
+                                        <div class="text-sm text-gray-600 dark:text-gray-400">Sport • Dynamics</div>
+                                    </div>
+                                </div>
+                                <div class="px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary ring-1 ring-primary/20">Top</div>
+                            </div>
+
+                            <div class="mt-5">
+                                <div class="text-xs font-semibold text-gray-500 dark:text-gray-400">Popular models</div>
+                                <div class="mt-2 flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">3 Series</span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">X5</span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">M4</span>
+                                </div>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-700 dark:text-sky-300 ring-1 ring-sky-500/20">
+                                        <i class="fas fa-road text-[10px]"></i>
+                                        RWD
+                                    </span>
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-500/20">
+                                        <i class="fas fa-gauge-high text-[10px]"></i>
+                                        M Sport
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 flex items-center justify-between mt-auto pt-6">
+                                <span class="text-sm font-semibold text-primary group-hover:text-secondary transition-colors">Explore BMW</span>
+                                <span class="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary/15 transition-colors">
+                                    <i class="fas fa-arrow-right text-sm"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="archive.html" class="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-gray-900/70 backdrop-blur-md shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900">
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-rose-500/15 via-transparent to-amber-500/15"></div>
+                        <div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-rose-500/10 blur-2xl group-hover:bg-rose-500/20 transition-colors"></div>
+                        <div class="p-6 lg:p-7 relative h-full flex flex-col">
+                            <div class="flex items-start justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-14 h-14 rounded-2xl bg-white dark:bg-gray-950 flex items-center justify-center shadow-md ring-1 ring-gray-200/80 dark:ring-gray-700/70 group-hover:scale-[1.02] transition-transform">
+                                        <img class="h-7 w-7 dark:hidden" src="https://cdn.simpleicons.org/audi/111827" alt="Audi logo">
+                                        <img class="h-7 w-7 hidden dark:block" src="https://cdn.simpleicons.org/audi/ffffff" alt="Audi logo">
+                                    </div>
+                                    <div>
+                                        <div class="text-lg font-bold text-gray-900 dark:text-white">Audi</div>
+                                        <div class="text-sm text-gray-600 dark:text-gray-400">Tech • Quattro</div>
+                                    </div>
+                                </div>
+                                <div class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-800 dark:text-amber-300 ring-1 ring-amber-500/20">New</div>
+                            </div>
+
+                            <div class="mt-5">
+                                <div class="text-xs font-semibold text-gray-500 dark:text-gray-400">Popular models</div>
+                                <div class="mt-2 flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">A4</span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">Q7</span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">RS7</span>
+                                </div>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-300 ring-1 ring-rose-500/20">
+                                        <i class="fas fa-dharmachakra text-[10px]"></i>
+                                        Quattro
+                                    </span>
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-800 dark:text-amber-300 ring-1 ring-amber-500/20">
+                                        <i class="fas fa-microchip text-[10px]"></i>
+                                        Tech
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 flex items-center justify-between mt-auto pt-6">
+                                <span class="text-sm font-semibold text-primary group-hover:text-secondary transition-colors">Explore Audi</span>
+                                <span class="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary/15 transition-colors">
+                                    <i class="fas fa-arrow-right text-sm"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="archive.html" class="group relative overflow-hidden rounded-2xl bg-white/80 dark:bg-gray-900/70 backdrop-blur-md shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-900">
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-emerald-500/15 via-transparent to-teal-500/15"></div>
+                        <div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-emerald-500/10 blur-2xl group-hover:bg-emerald-500/20 transition-colors"></div>
+                        <div class="p-6 lg:p-7 relative h-full flex flex-col">
+                            <div class="flex items-start justify-between">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-14 h-14 rounded-2xl bg-white dark:bg-gray-950 flex items-center justify-center shadow-md ring-1 ring-gray-200/80 dark:ring-gray-700/70 group-hover:scale-[1.02] transition-transform">
+                                        <img class="h-7 w-7 dark:hidden" src="https://cdn.simpleicons.org/toyota/111827" alt="Toyota logo">
+                                        <img class="h-7 w-7 hidden dark:block" src="https://cdn.simpleicons.org/toyota/ffffff" alt="Toyota logo">
+                                    </div>
+                                    <div>
+                                        <div class="text-lg font-bold text-gray-900 dark:text-white">Toyota</div>
+                                        <div class="text-sm text-gray-600 dark:text-gray-400">Reliable • Hybrid</div>
+                                    </div>
+                                </div>
+                                <div class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">Best Value</div>
+                            </div>
+
+                            <div class="mt-5">
+                                <div class="text-xs font-semibold text-gray-500 dark:text-gray-400">Popular models</div>
+                                <div class="mt-2 flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">Camry</span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">Corolla</span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">RAV4</span>
+                                </div>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-500/20">
+                                        <i class="fas fa-leaf text-[10px]"></i>
+                                        Hybrid
+                                    </span>
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-700 dark:text-teal-300 ring-1 ring-teal-500/20">
+                                        <i class="fas fa-shield-alt text-[10px]"></i>
+                                        Reliable
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 flex items-center justify-between mt-auto pt-6">
+                                <span class="text-sm font-semibold text-primary group-hover:text-secondary transition-colors">Explore Toyota</span>
+                                <span class="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary/15 transition-colors">
+                                    <i class="fas fa-arrow-right text-sm"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-14 sm:py-16 bg-white dark:bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10 sm:mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">How it Works</h2>
+                    <p class="mt-3 text-base sm:text-lg text-gray-600 dark:text-gray-300">Buy or sell a car in minutes with a simple, secure process</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover">
+                        <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-5 ring-1 ring-primary/20">
+                            <i class="fas fa-magnifying-glass text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Search & Compare</h3>
+                        <p class="mt-2 text-gray-600 dark:text-gray-300">Use filters to find the best options by brand, budget, and condition.</p>
+                        <div class="mt-5 flex items-center text-sm font-semibold text-primary">
+                            <span class="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center mr-2">1</span>
+                            Start browsing
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 flex items-center justify-center mb-5 ring-1 ring-indigo-500/20">
+                            <i class="fas fa-comments text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Contact & Negotiate</h3>
+                        <p class="mt-2 text-gray-600 dark:text-gray-300">Message sellers, ask questions, and arrange a viewing—fast and easy.</p>
+                        <div class="mt-5 flex items-center text-sm font-semibold text-primary">
+                            <span class="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center mr-2">2</span>
+                            Talk to sellers
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex items-center justify-center mb-5 ring-1 ring-emerald-500/20">
+                            <i class="fas fa-handshake text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Close the Deal</h3>
+                        <p class="mt-2 text-gray-600 dark:text-gray-300">Finalize paperwork, secure the payment, and drive away with confidence.</p>
+                        <div class="mt-5 flex items-center text-sm font-semibold text-primary">
+                            <span class="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center mr-2">3</span>
+                            Complete purchase
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="archive.html" class="inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all shadow-lg hover:shadow-xl">
+                        Browse Cars
+                        <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                    </a>
+                    <a href="#" class="inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-semibold text-primary border border-primary/30 hover:bg-primary hover:text-white transition-all">
+                        List Your Car
+                        <i class="fas fa-plus ml-2 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-14 sm:py-16 bg-gray-50 dark:bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+                    <div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">Top Deals</h2>
+                        <p class="mt-2 text-base sm:text-lg text-gray-600 dark:text-gray-300">Hand-picked listings with great value and high demand</p>
+                    </div>
+                    <a href="archive.html" class="inline-flex items-center text-sm font-semibold text-primary hover:text-secondary transition-colors">
+                        View all deals
+                        <i class="fas fa-chevron-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                <div class="-mx-4 sm:mx-0 overflow-x-auto">
+                    <div class="px-4 sm:px-0">
+                        <div class="flex gap-5 snap-x snap-mandatory overflow-x-auto pb-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-6 sm:overflow-visible">
+                            <a href="car-details.html" class="snap-start min-w-[280px] sm:min-w-0 bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover">
+                                <div class="relative">
+                                    <img src="https://images.unsplash.com/photo-1611859266238-4b98091d9d9c?ixlib=rb-1.2.1&auto=format&fit=crop&w=900&q=80" alt="Toyota Camry" class="w-full h-44 object-cover">
+                                    <div class="absolute top-4 left-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/90 text-white shadow">Save 12%</span>
+                                    </div>
+                                    <div class="absolute top-4 right-4">
+                                        <span class="price-tag text-white px-4 py-2 rounded-full font-semibold">$24,900</span>
+                                    </div>
+                                </div>
+                                <div class="p-5">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Toyota Camry XSE</h3>
+                                        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">2021</span>
+                                    </div>
+                                    <div class="mt-2 flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">Hybrid</span>
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">Sedan</span>
+                                    </div>
+                                    <div class="mt-4 flex items-center justify-between">
+                                        <span class="text-sm font-semibold text-primary">View deal</span>
+                                        <i class="fas fa-arrow-right text-sm text-gray-400"></i>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a href="car-details.html" class="snap-start min-w-[280px] sm:min-w-0 bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover">
+                                <div class="relative">
+                                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-1.2.1&auto=format&fit=crop&w=900&q=80" alt="Audi A5" class="w-full h-44 object-cover">
+                                    <div class="absolute top-4 left-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-primary/90 text-white shadow">Featured</span>
+                                    </div>
+                                    <div class="absolute top-4 right-4">
+                                        <span class="price-tag text-white px-4 py-2 rounded-full font-semibold">$39,500</span>
+                                    </div>
+                                </div>
+                                <div class="p-5">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Audi A5 Sportback</h3>
+                                        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">2022</span>
+                                    </div>
+                                    <div class="mt-2 flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">Quattro</span>
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">Tech</span>
+                                    </div>
+                                    <div class="mt-4 flex items-center justify-between">
+                                        <span class="text-sm font-semibold text-primary">View deal</span>
+                                        <i class="fas fa-arrow-right text-sm text-gray-400"></i>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a href="car-details.html" class="snap-start min-w-[280px] sm:min-w-0 bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover">
+                                <div class="relative">
+                                    <img src="https://images.unsplash.com/photo-1603386329225-868f9b1ee6e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=900&q=80" alt="Mercedes GLC" class="w-full h-44 object-cover">
+                                    <div class="absolute top-4 left-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/90 text-white shadow">Limited</span>
+                                    </div>
+                                    <div class="absolute top-4 right-4">
+                                        <span class="price-tag text-white px-4 py-2 rounded-full font-semibold">$48,000</span>
+                                    </div>
+                                </div>
+                                <div class="p-5">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Mercedes GLC 300</h3>
+                                        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">2021</span>
+                                    </div>
+                                    <div class="mt-2 flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">SUV</span>
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">Luxury</span>
+                                    </div>
+                                    <div class="mt-4 flex items-center justify-between">
+                                        <span class="text-sm font-semibold text-primary">View deal</span>
+                                        <i class="fas fa-arrow-right text-sm text-gray-400"></i>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a href="car-details.html" class="snap-start min-w-[280px] sm:min-w-0 bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover">
+                                <div class="relative">
+                                    <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?ixlib=rb-1.2.1&auto=format&fit=crop&w=900&q=80" alt="BMW 3 Series" class="w-full h-44 object-cover">
+                                    <div class="absolute top-4 left-4">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/90 text-white shadow">Best pick</span>
+                                    </div>
+                                    <div class="absolute top-4 right-4">
+                                        <span class="price-tag text-white px-4 py-2 rounded-full font-semibold">$31,900</span>
+                                    </div>
+                                </div>
+                                <div class="p-5">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">BMW 330i</h3>
+                                        <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">2020</span>
+                                    </div>
+                                    <div class="mt-2 flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">RWD</span>
+                                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 ring-1 ring-gray-500/10">Sport</span>
+                                    </div>
+                                    <div class="mt-4 flex items-center justify-between">
+                                        <span class="text-sm font-semibold text-primary">View deal</span>
+                                        <i class="fas fa-arrow-right text-sm text-gray-400"></i>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-14 sm:py-16 bg-white dark:bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10 sm:mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">Why Choose CarSocial</h2>
+                    <p class="mt-3 text-base sm:text-lg text-gray-600 dark:text-gray-300">Built for trust, speed, and a better buying experience</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="rounded-2xl p-6 bg-gray-50 dark:bg-gray-900 shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex items-center justify-center ring-1 ring-emerald-500/20">
+                            <i class="fas fa-user-check text-xl"></i>
+                        </div>
+                        <h3 class="mt-5 text-lg font-bold text-gray-900 dark:text-white">Verified Listings</h3>
+                        <p class="mt-2 text-gray-600 dark:text-gray-300">Clear details, high-quality photos, and listings designed to reduce scams.</p>
+                    </div>
+
+                    <div class="rounded-2xl p-6 bg-gray-50 dark:bg-gray-900 shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover">
+                        <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center ring-1 ring-primary/20">
+                            <i class="fas fa-shield-halved text-xl"></i>
+                        </div>
+                        <h3 class="mt-5 text-lg font-bold text-gray-900 dark:text-white">Safe Messaging</h3>
+                        <p class="mt-2 text-gray-600 dark:text-gray-300">Chat with sellers, ask questions, and keep your personal info protected.</p>
+                    </div>
+
+                    <div class="rounded-2xl p-6 bg-gray-50 dark:bg-gray-900 shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 flex items-center justify-center ring-1 ring-indigo-500/20">
+                            <i class="fas fa-sliders text-xl"></i>
+                        </div>
+                        <h3 class="mt-5 text-lg font-bold text-gray-900 dark:text-white">Smart Filters</h3>
+                        <p class="mt-2 text-gray-600 dark:text-gray-300">Find what you need with brand, price, fuel type, and condition filters.</p>
+                    </div>
+
+                    <div class="rounded-2xl p-6 bg-gray-50 dark:bg-gray-900 shadow-lg border border-gray-200/70 dark:border-gray-700/70 card-hover">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-800 dark:text-amber-300 flex items-center justify-center ring-1 ring-amber-500/20">
+                            <i class="fas fa-headset text-xl"></i>
+                        </div>
+                        <h3 class="mt-5 text-lg font-bold text-gray-900 dark:text-white">Support & Guidance</h3>
+                        <p class="mt-2 text-gray-600 dark:text-gray-300">From browsing to closing, we help you make confident decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Announcements -->
+        <section class="py-12 bg-gray-50 dark:bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white">Popular Announcements</h2>
+                    <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">Discover the most sought-after vehicles in our collection</p>
+                </div>
+
+                <!-- Cars Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Car Card 1 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="BMW M4" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 right-4">
+                                <span class="price-tag text-white px-4 py-2 rounded-full font-semibold">$85,000</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">BMW M4 Competition</h3>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400 text-sm mb-4">
+                                <i class="fas fa-calendar-alt mr-2"></i>2023
+                                <i class="fas fa-road ml-4 mr-2"></i>15,000 km
+                                <i class="fas fa-gas-pump ml-4 mr-2"></i>Petrol
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400 text-sm mb-4">
+                                <i class="fas fa-cog mr-2"></i>Automatic
+                                <i class="fas fa-dharmachakra ml-4 mr-2"></i>RWD
+                            </div>
+                            <a href="car-details.html" class="inline-block w-full text-center bg-primary hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition-colors">View Details</a>
+                        </div>
+                    </div>
+
+                    <!-- Car Card 2 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1617654112368-307921291f42?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Mercedes AMG GT" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 right-4">
+                                <span class="price-tag text-white px-4 py-2 rounded-full font-semibold">$95,000</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Mercedes-AMG GT</h3>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400 text-sm mb-4">
+                                <i class="fas fa-calendar-alt mr-2"></i>2022
+                                <i class="fas fa-road ml-4 mr-2"></i>8,500 km
+                                <i class="fas fa-gas-pump ml-4 mr-2"></i>Petrol
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400 text-sm mb-4">
+                                <i class="fas fa-cog mr-2"></i>Automatic
+                                <i class="fas fa-dharmachakra ml-4 mr-2"></i>AWD
+                            </div>
+                            <a href="car-details.html" class="inline-block w-full text-center bg-primary hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition-colors">View Details</a>
+                        </div>
+                    </div>
+
+                    <!-- Car Card 3 -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1614200187524-dc4b892acf16?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Porsche 911" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 right-4">
+                                <span class="price-tag text-white px-4 py-2 rounded-full font-semibold">$135,000</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Porsche 911 Carrera</h3>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400 text-sm mb-4">
+                                <i class="fas fa-calendar-alt mr-2"></i>2023
+                                <i class="fas fa-road ml-4 mr-2"></i>3,200 km
+                                <i class="fas fa-gas-pump ml-4 mr-2"></i>Petrol
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400 text-sm mb-4">
+                                <i class="fas fa-cog mr-2"></i>Manual
+                                <i class="fas fa-dharmachakra ml-4 mr-2"></i>RWD
+                            </div>
+                            <a href="car-details.html" class="inline-block w-full text-center bg-primary hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition-colors">View Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View All Button -->
+                <div class="text-center">
+                    <a href="archive.html" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all shadow-lg hover:shadow-xl">
+                        View All Cars
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Categories -->
+        <section class="py-16 bg-gray-100 dark:bg-gray-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-bold text-center mb-12 text-gray-900 dark:text-white">Popular Categories</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Category Cards -->
+                    <a href="archive.html" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 card-hover">
+                        <div class="text-primary dark:text-white text-3xl mb-4">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Luxury Cars</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Discover premium vehicles for the ultimate driving experience</p>
+                    </a>
+                    <a href="archive.html" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 card-hover">
+                        <div class="text-primary dark:text-white text-3xl mb-4">
+                            <i class="fas fa-truck-pickup"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">SUVs & Trucks</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Perfect for adventure and utility</p>
+                    </a>
+                    <a href="archive.html" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 card-hover">
+                        <div class="text-primary dark:text-white text-3xl mb-4">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Electric Cars</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Eco-friendly vehicles for a sustainable future</p>
+                    </a>
+                    <a href="archive.html" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 card-hover">
+                        <div class="text-primary dark:text-white text-3xl mb-4">
+                            <i class="fas fa-car-side"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Classic Cars</h3>
+                        <p class="text-gray-600 dark:text-gray-300">Timeless classics for collectors</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+
+        darkModeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Search suggestions toggle
+        const searchInput = document.getElementById('search');
+        const searchSuggestions = document.getElementById('searchSuggestions');
+
+        searchInput.addEventListener('focus', () => {
+            if (searchInput.value.trim()) {
+                searchSuggestions.classList.remove('hidden');
+            }
+        });
+
+        searchInput.addEventListener('input', () => {
+            if (searchInput.value.trim()) {
+                searchSuggestions.classList.remove('hidden');
+            } else {
+                searchSuggestions.classList.add('hidden');
+            }
+        });
+
+        searchInput.addEventListener('blur', () => {
+            setTimeout(() => searchSuggestions.classList.add('hidden'), 150);
+        });
+
+        // Hide on click outside
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !searchSuggestions.contains(e.target)) {
+                searchSuggestions.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

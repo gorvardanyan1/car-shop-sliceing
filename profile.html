@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - CarSocial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <!-- Navbar -->
+    <nav class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo and primary nav -->
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="text-2xl font-bold text-primary dark:text-white flex items-center">
+                            <i class="fas fa-car-side mr-2 animate-float"></i>
+                            <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">CarSocial</span>
+                        </a>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a href="index.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+                            Home
+                        </a>
+                        <a href="archive.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+                            Car Archive
+                        </a>
+                        <a href="my-announcements.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+                            My Announcements
+                        </a>
+                        <a href="payments.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+                            Payments
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right side buttons -->
+                <div class="flex items-center">
+                    <button id="darkModeToggle" class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary focus:outline-none transition-colors">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    <!-- Profile Dropdown -->
+                    <div class="relative ml-4">
+                        <button id="profileDropdown" class="flex items-center space-x-3 focus:outline-none">
+                            <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="hidden md:block text-gray-700 dark:text-gray-300">John Doe</span>
+                            <i class="fas fa-chevron-down text-gray-500 dark:text-gray-400"></i>
+                        </button>
+                        <!-- Dropdown Menu -->
+                        <div id="profileMenu" class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-xl shadow-lg py-2 z-50">
+                            <a href="profile.html" class="flex items-center px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <i class="fas fa-user-circle mr-2"></i>
+                                Profile
+                            </a>
+                            <a href="my-announcements.html" class="flex items-center px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <i class="fas fa-bullhorn mr-2"></i>
+                                My Announcements
+                            </a>
+                            <a href="payments.html" class="flex items-center px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <i class="fas fa-credit-card mr-2"></i>
+                                Payments
+                            </a>
+                            <hr class="my-2 border-gray-200 dark:border-gray-700">
+                            <a href="#" class="flex items-center px-4 py-2 text-red-600 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                <i class="fas fa-sign-out-alt mr-2"></i>
+                                Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="flex items-center sm:hidden">
+                    <button id="mobileMenuButton" class="p-2 rounded-md text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden sm:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md">
+                <a href="index.html" class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Home</a>
+                <a href="archive.html" class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Car Archive</a>
+                <a href="my-announcements.html" class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">My Announcements</a>
+                <a href="payments.html" class="text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Payments</a>
+                <a href="profile.html" class="bg-primary text-white block px-3 py-2 rounded-md text-base font-medium">Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+                <!-- Profile Header -->
+                <div class="hero-gradient p-8 text-white">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-24 h-24 rounded-full bg-white/20 flex items-center justify-center text-4xl">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold">John Doe</h1>
+                            <p class="text-white/80">Member since March 2025</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Content -->
+                <div class="p-8">
+                    <!-- Profile Information -->
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Personal Information</h2>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-4">
+                                    <i class="fas fa-envelope w-6 text-primary"></i>
+                                    <div>
+                                        <p class="text-sm text-gray-500 dark:text-gray-400">Email</p>
+                                        <p class="text-gray-900 dark:text-white">john.doe@example.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <i class="fas fa-phone w-6 text-primary"></i>
+                                    <div>
+                                        <p class="text-sm text-gray-500 dark:text-gray-400">Phone</p>
+                                        <p class="text-gray-900 dark:text-white">+1 234 567 890</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <i class="fas fa-map-marker-alt w-6 text-primary"></i>
+                                    <div>
+                                        <p class="text-sm text-gray-500 dark:text-gray-400">Location</p>
+                                        <p class="text-gray-900 dark:text-white">New York, USA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Account Statistics</h2>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Active Listings</p>
+                                    <p class="text-2xl font-semibold text-primary">12</p>
+                                </div>
+                                <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Sold Cars</p>
+                                    <p class="text-2xl font-semibold text-primary">8</p>
+                                </div>
+                                <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Total Views</p>
+                                    <p class="text-2xl font-semibold text-primary">1.2k</p>
+                                </div>
+                                <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">Member Rating</p>
+                                    <p class="text-2xl font-semibold text-primary">4.8/5</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Edit Profile Button -->
+                    <div class="mt-8 flex justify-end">
+                        <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-secondary transition-colors">
+                            <i class="fas fa-edit mr-2"></i>Edit Profile
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+        
+        darkModeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Profile dropdown toggle
+        const profileDropdown = document.getElementById('profileDropdown');
+        const profileMenu = document.getElementById('profileMenu');
+        
+        profileDropdown.addEventListener('click', () => {
+            profileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

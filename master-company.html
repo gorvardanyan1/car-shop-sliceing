@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Company - CarSocial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .form-input-transition {
+            transition: all 0.2s ease-in-out;
+        }
+
+        .form-input-transition:focus {
+            box-shadow: 0 0 0 2px rgba(59,130,246,0.12);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <nav class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="text-2xl font-bold text-primary dark:text-white flex items-center">
+                            <i class="fas fa-car-side mr-2 animate-float"></i>
+                            <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">CarSocial</span>
+                        </a>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a href="index.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="archive.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">Car Archive</a>
+                        <a href="payments.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">Payments</a>
+                        <a href="master-company.html" class="border-primary text-gray-900 dark:text-white inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">Master Company</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center">
+                    <button id="darkModeToggle" class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary focus:outline-none transition-colors" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="hidden md:flex md:items-center md:space-x-4 ml-4">
+                        <a href="signin.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Sign In</a>
+                        <a href="signup.html" class="bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white px-6 py-2 rounded-full text-sm font-medium transition-all shadow-lg hover:shadow-xl">Sign Up</a>
+                    </div>
+                    <div class="flex items-center sm:hidden ml-4">
+                        <button id="mobileMenuBtn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-primary focus:outline-none transition-colors" aria-expanded="false" aria-controls="mobileMenu">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden sm:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md">
+                <a href="index.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Home</a>
+                <a href="archive.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Car Archive</a>
+                <a href="payments.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Payments</a>
+                <a href="master-company.html" class="bg-primary text-white block px-3 py-2 rounded-md text-base font-medium">Master Company</a>
+                <a href="signin.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Sign In</a>
+                <a href="signup.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-16">
+        <section class="relative overflow-hidden">
+            <div class="absolute inset-0">
+                <img class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=80" alt="Company cover">
+                <div class="absolute inset-0 bg-gray-900/55"></div>
+                <div class="absolute -top-24 -right-24 w-[30rem] h-[30rem] rounded-full bg-primary/20 blur-3xl"></div>
+                <div class="absolute -bottom-28 -left-28 w-[34rem] h-[34rem] rounded-full bg-indigo-500/20 blur-3xl"></div>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-8">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white border border-white/15 backdrop-blur-md">
+                            <i class="fas fa-crown text-amber-300"></i>
+                            <span class="text-sm font-semibold">Verified Master Company</span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            <span class="text-sm text-white/90">Open now</span>
+                        </div>
+
+                        <h1 class="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight text-white">Master Auto Group</h1>
+                        <p class="mt-4 text-base sm:text-lg text-white/90 max-w-2xl">Premium inspections, certified inventory, and end-to-end financing support. Trusted by thousands of buyers for transparent deals.</p>
+
+                        <div class="mt-6 flex flex-wrap items-center gap-4">
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white border border-white/15 backdrop-blur-md">
+                                <i class="fas fa-star text-amber-300"></i>
+                                <span class="font-semibold">4.8</span>
+                                <span class="text-white/80">(1,248 reviews)</span>
+                            </div>
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white border border-white/15 backdrop-blur-md">
+                                <i class="fas fa-clock"></i>
+                                <span class="text-white/90">Avg response:</span>
+                                <span class="font-semibold">9 min</span>
+                            </div>
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white border border-white/15 backdrop-blur-md">
+                                <i class="fas fa-location-dot"></i>
+                                <span class="font-semibold">New York, USA</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                            <a href="#contact" class="inline-flex items-center justify-center px-8 py-3 rounded-full text-white bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all shadow-lg">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Contact
+                            </a>
+                            <a href="#services" class="inline-flex items-center justify-center px-8 py-3 rounded-full border-2 border-white/60 text-white hover:bg-white/10 transition-colors">
+                                <i class="fas fa-list-check mr-2"></i>
+                                Get Quote
+                            </a>
+                            <div class="flex items-center gap-2 sm:ml-2">
+                                <a href="#" class="p-3 rounded-full bg-white/10 text-white border border-white/15 hover:bg-white/15 transition-colors" aria-label="Call">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                                <a href="#" class="p-3 rounded-full bg-white/10 text-white border border-white/15 hover:bg-white/15 transition-colors" aria-label="WhatsApp">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <a href="#" class="p-3 rounded-full bg-white/10 text-white border border-white/15 hover:bg-white/15 transition-colors" aria-label="Email">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-4">
+                                <p class="text-xs text-white/80">Years in business</p>
+                                <p class="mt-1 text-2xl font-bold text-white">12+</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-4">
+                                <p class="text-xs text-white/80">Cars sold</p>
+                                <p class="mt-1 text-2xl font-bold text-white">18.5k</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-4">
+                                <p class="text-xs text-white/80">Certified stock</p>
+                                <p class="mt-1 text-2xl font-bold text-white">240+</p>
+                            </div>
+                            <div class="rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md p-4">
+                                <p class="text-xs text-white/80">Warranty</p>
+                                <p class="mt-1 text-2xl font-bold text-white">Up to 24m</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="lg:col-span-4">
+                        <div class="bg-white/95 dark:bg-gray-800/95 backdrop-blur-md rounded-2xl shadow-xl border border-white/40 dark:border-gray-700 overflow-hidden">
+                            <div class="p-6">
+                                <div class="flex items-center justify-between">
+                                    <p class="text-sm font-semibold text-gray-600 dark:text-gray-300">Trust & Certifications</p>
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-500/20">Verified</span>
+                                </div>
+                                <div class="mt-5 space-y-4">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                                            <i class="fas fa-shield-halved"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-900 dark:text-white">Multi-point inspection</p>
+                                            <p class="text-sm text-gray-600 dark:text-gray-400">Every vehicle is inspected and documented.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-700 dark:text-amber-300 flex items-center justify-center">
+                                            <i class="fas fa-award"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-900 dark:text-white">Master Certified</p>
+                                            <p class="text-sm text-gray-600 dark:text-gray-400">Licensed dealer with premium seller badge.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 flex items-center justify-center">
+                                            <i class="fas fa-file-contract"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-900 dark:text-white">Transparent contracts</p>
+                                            <p class="text-sm text-gray-600 dark:text-gray-400">No hidden fees. Clear return policy.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="px-6 pb-6">
+                                <a href="#reviews" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-full bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white transition-all shadow-lg">
+                                    <i class="fas fa-star mr-2"></i>
+                                    See Reviews
+                                </a>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-14 sm:py-16 bg-white dark:bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-8">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">About Master Auto Group</h2>
+                                <p class="mt-2 text-gray-600 dark:text-gray-400">We combine premium inventory with elite service and fast documentation to deliver a smooth buying experience.</p>
+                            </div>
+                            <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold border border-primary/20">Since 2013</span>
+                        </div>
+
+                        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="bg-gray-50 dark:bg-gray-700/40 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
+                                <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">Mission</p>
+                                <p class="mt-2 text-gray-600 dark:text-gray-300">Build trust through transparent reports, verified history, and fair pricing.</p>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-gray-700/40 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
+                                <p class="text-sm font-semibold text-gray-700 dark:text-gray-200">What makes us different</p>
+                                <p class="mt-2 text-gray-600 dark:text-gray-300">We support you with financing, trade-ins, and warranty options in one place.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center"><i class="fas fa-clipboard-check"></i></div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-gray-900 dark:text-white">Verified mileage</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Inspection report included</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 flex items-center justify-center"><i class="fas fa-sack-dollar"></i></div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-gray-900 dark:text-white">Fair financing</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Fast approvals</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex items-center justify-center"><i class="fas fa-handshake"></i></div>
+                                    <div>
+                                        <p class="text-sm font-semibold text-gray-900 dark:text-white">Trade-in support</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Instant valuation</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4">
+                        <div class="bg-gray-50 dark:bg-gray-700/40 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Company overview</h3>
+                            <div class="mt-4 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600 dark:text-gray-300">License</span>
+                                    <span class="text-sm font-semibold text-gray-900 dark:text-white">NY-DS-20491</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600 dark:text-gray-300">Languages</span>
+                                    <span class="text-sm font-semibold text-gray-900 dark:text-white">EN, ES</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600 dark:text-gray-300">Financing</span>
+                                    <span class="text-sm font-semibold text-gray-900 dark:text-white">Available</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-gray-600 dark:text-gray-300">Trade-in</span>
+                                    <span class="text-sm font-semibold text-gray-900 dark:text-white">Accepted</span>
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <a href="#contact" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white transition-colors">
+                                    <i class="fas fa-calendar-check mr-2"></i>
+                                    Book a visit
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-14 sm:py-16 bg-gradient-to-b from-white via-gray-50 to-white dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">Services & Pricing</h2>
+                        <p class="mt-2 text-gray-600 dark:text-gray-400">Choose a package or request a custom quote for your needs.</p>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all text-white shadow-lg">
+                        <i class="fas fa-bolt mr-2"></i>
+                        Request custom quote
+                    </a>
+                </div>
+
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200/70 dark:border-gray-700 overflow-hidden card-hover">
+                        <div class="p-6">
+                            <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center"><i class="fas fa-magnifying-glass"></i></div>
+                            <h3 class="mt-4 text-xl font-semibold text-gray-900 dark:text-white">Vehicle Inspection</h3>
+                            <p class="mt-2 text-gray-600 dark:text-gray-300">Full report + diagnostic scan and road test.</p>
+                            <div class="mt-4 flex items-end gap-2">
+                                <span class="text-3xl font-bold text-gray-900 dark:text-white">$99</span>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">starting</span>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6">
+                            <a href="#contact" class="w-full inline-flex items-center justify-center px-5 py-2.5 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white transition-colors text-sm font-medium">Book inspection</a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200/70 dark:border-gray-700 overflow-hidden card-hover">
+                        <div class="p-6">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 flex items-center justify-center"><i class="fas fa-file-signature"></i></div>
+                            <h3 class="mt-4 text-xl font-semibold text-gray-900 dark:text-white">Financing Support</h3>
+                            <p class="mt-2 text-gray-600 dark:text-gray-300">Fast pre-approval and competitive offers.</p>
+                            <div class="mt-4 flex items-end gap-2">
+                                <span class="text-3xl font-bold text-gray-900 dark:text-white">$0</span>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">with purchase</span>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6">
+                            <a href="#contact" class="w-full inline-flex items-center justify-center px-5 py-2.5 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white transition-colors text-sm font-medium">Apply now</a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200/70 dark:border-gray-700 overflow-hidden card-hover">
+                        <div class="p-6">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex items-center justify-center"><i class="fas fa-shield"></i></div>
+                            <h3 class="mt-4 text-xl font-semibold text-gray-900 dark:text-white">Warranty Packages</h3>
+                            <p class="mt-2 text-gray-600 dark:text-gray-300">Extended coverage for peace of mind.</p>
+                            <div class="mt-4 flex items-end gap-2">
+                                <span class="text-3xl font-bold text-gray-900 dark:text-white">$299</span>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">starting</span>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6">
+                            <a href="#contact" class="w-full inline-flex items-center justify-center px-5 py-2.5 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white transition-colors text-sm font-medium">Compare warranty</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-14 sm:py-16 bg-white dark:bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">Featured inventory</h2>
+                        <p class="mt-2 text-gray-600 dark:text-gray-400">Hand-picked certified cars available now.</p>
+                    </div>
+                    <a href="archive.html" class="inline-flex items-center justify-center px-6 py-3 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white transition-colors">
+                        View all cars
+                        <i class="fas fa-chevron-right ml-2 text-xs"></i>
+                    </a>
+                </div>
+
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="car-details.html" class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 card-hover">
+                        <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1617531653520-4892d0ea4c6a?auto=format&fit=crop&w=1400&q=80" alt="BMW M4">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">BMW M4 Competition</h3>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">2023 • 15,000 km • Automatic</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">Certified</span>
+                            </div>
+                            <div class="mt-4 flex items-end justify-between">
+                                <p class="text-2xl font-bold text-gray-900 dark:text-white">$85,000</p>
+                                <span class="text-sm font-semibold text-primary">View</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="car-details.html" class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 card-hover">
+                        <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1619767886558-efdc259cde1d?auto=format&fit=crop&w=1400&q=80" alt="Mercedes AMG">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Mercedes-AMG GT</h3>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">2022 • 8,500 km • V8</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Best deal</span>
+                            </div>
+                            <div class="mt-4 flex items-end justify-between">
+                                <p class="text-2xl font-bold text-gray-900 dark:text-white">$95,000</p>
+                                <span class="text-sm font-semibold text-primary">View</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="car-details.html" class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg border border-gray-200 dark:border-gray-700 card-hover">
+                        <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1614200179396-2bdb1e555733?auto=format&fit=crop&w=1400&q=80" alt="Porsche 911">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Porsche 911 Carrera</h3>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">2023 • 5,200 km • Sport Chrono</p>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">New</span>
+                            </div>
+                            <div class="mt-4 flex items-end justify-between">
+                                <p class="text-2xl font-bold text-gray-900 dark:text-white">$135,000</p>
+                                <span class="text-sm font-semibold text-primary">View</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-14 sm:py-16 bg-gradient-to-b from-white via-gray-50 to-white dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">Meet the team</h2>
+                        <p class="mt-2 text-gray-600 dark:text-gray-400">Specialists in sourcing, inspections, and customer care.</p>
+                    </div>
+                    <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-white/70 dark:bg-gray-800/70 border border-gray-200/70 dark:border-gray-700/70 text-sm font-semibold text-gray-700 dark:text-gray-200">Certified experts</span>
+                </div>
+
+                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200/70 dark:border-gray-700 p-6 card-hover">
+                        <div class="flex items-center gap-4">
+                            <img class="w-14 h-14 rounded-2xl object-cover" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=300&q=80" alt="Team member">
+                            <div>
+                                <p class="font-semibold text-gray-900 dark:text-white">Alex Morgan</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">General Manager</p>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">12 years in premium dealerships. Leads our verification and compliance process.</p>
+                        <div class="mt-5 flex items-center gap-2">
+                            <a href="#" class="p-2 rounded-lg text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="p-2 rounded-lg text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200/70 dark:border-gray-700 p-6 card-hover">
+                        <div class="flex items-center gap-4">
+                            <img class="w-14 h-14 rounded-2xl object-cover" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80" alt="Team member">
+                            <div>
+                                <p class="font-semibold text-gray-900 dark:text-white">Sarah Kim</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Finance Specialist</p>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">Helps buyers secure approvals with clear terms and flexible plans.</p>
+                        <div class="mt-5 flex items-center gap-2">
+                            <a href="#" class="p-2 rounded-lg text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="p-2 rounded-lg text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200/70 dark:border-gray-700 p-6 card-hover">
+                        <div class="flex items-center gap-4">
+                            <img class="w-14 h-14 rounded-2xl object-cover" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=300&q=80" alt="Team member">
+                            <div>
+                                <p class="font-semibold text-gray-900 dark:text-white">David Lee</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-400">Lead Inspector</p>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">Certified technician delivering multi-point inspections and detailed reports.</p>
+                        <div class="mt-5 flex items-center gap-2">
+                            <a href="#" class="p-2 rounded-lg text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="p-2 rounded-lg text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="reviews" class="py-14 sm:py-16 bg-white dark:bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
+                    <div class="lg:max-w-md">
+                        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">Reviews</h2>
+                        <p class="mt-2 text-gray-600 dark:text-gray-400">Real feedback from verified buyers.</p>
+
+                        <div class="mt-6 bg-gray-50 dark:bg-gray-700/40 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">Average rating</p>
+                                    <p class="mt-1 text-4xl font-extrabold text-gray-900 dark:text-white">4.8</p>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-amber-400">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-stroke"></i>
+                                    </div>
+                                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">1,248 reviews</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-sm font-semibold text-gray-700 dark:text-gray-200 w-10">5</span>
+                                    <div class="flex-1 h-2 rounded-full bg-gray-200 dark:bg-gray-600 overflow-hidden">
+                                        <div class="h-full w-[78%] bg-emerald-500"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-600 dark:text-gray-300 w-12 text-right">78%</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-sm font-semibold text-gray-700 dark:text-gray-200 w-10">4</span>
+                                    <div class="flex-1 h-2 rounded-full bg-gray-200 dark:bg-gray-600 overflow-hidden">
+                                        <div class="h-full w-[16%] bg-emerald-500/80"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-600 dark:text-gray-300 w-12 text-right">16%</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-sm font-semibold text-gray-700 dark:text-gray-200 w-10">3</span>
+                                    <div class="flex-1 h-2 rounded-full bg-gray-200 dark:bg-gray-600 overflow-hidden">
+                                        <div class="h-full w-[4%] bg-amber-500"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-600 dark:text-gray-300 w-12 text-right">4%</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-sm font-semibold text-gray-700 dark:text-gray-200 w-10">2</span>
+                                    <div class="flex-1 h-2 rounded-full bg-gray-200 dark:bg-gray-600 overflow-hidden">
+                                        <div class="h-full w-[1%] bg-rose-500"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-600 dark:text-gray-300 w-12 text-right">1%</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-sm font-semibold text-gray-700 dark:text-gray-200 w-10">1</span>
+                                    <div class="flex-1 h-2 rounded-full bg-gray-200 dark:bg-gray-600 overflow-hidden">
+                                        <div class="h-full w-[1%] bg-rose-500"></div>
+                                    </div>
+                                    <span class="text-sm text-gray-600 dark:text-gray-300 w-12 text-right">1%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-1">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-gray-50 dark:bg-gray-700/40 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
+                                <div class="flex items-center justify-between">
+                                    <p class="font-semibold text-gray-900 dark:text-white">Smooth financing process</p>
+                                    <div class="text-amber-400 text-sm">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">Clear terms and fast approval. The team explained everything and handled the paperwork professionally.</p>
+                                <div class="mt-4 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
+                                    <span>Michael R.</span>
+                                    <span>Feb 2026</span>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-gray-700/40 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
+                                <div class="flex items-center justify-between">
+                                    <p class="font-semibold text-gray-900 dark:text-white">Transparent inspection report</p>
+                                    <div class="text-amber-400 text-sm">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">They shared a detailed report before I arrived. No surprises, exactly as described.</p>
+                                <div class="mt-4 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
+                                    <span>Emily S.</span>
+                                    <span>Jan 2026</span>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-gray-700/40 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
+                                <div class="flex items-center justify-between">
+                                    <p class="font-semibold text-gray-900 dark:text-white">Great trade-in offer</p>
+                                    <div class="text-amber-400 text-sm">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i>
+                                    </div>
+                                </div>
+                                <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">Instant valuation and fair price for my old car. Saved me a lot of time.</p>
+                                <div class="mt-4 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
+                                    <span>Ahmed K.</span>
+                                    <span>Dec 2025</span>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-gray-700/40 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
+                                <div class="flex items-center justify-between">
+                                    <p class="font-semibold text-gray-900 dark:text-white">Fast response in chat</p>
+                                    <div class="text-amber-400 text-sm">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">Answered all my questions quickly and booked a test drive the same day.</p>
+                                <div class="mt-4 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400">
+                                    <span>Jessica L.</span>
+                                    <span>Nov 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-14 sm:py-16 bg-gradient-to-b from-white via-gray-50 to-white dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">Locations & hours</h2>
+                        <p class="mt-2 text-gray-600 dark:text-gray-400">Visit a branch near you or book a private appointment.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+                            <div class="flex items-start justify-between gap-4">
+                                <div>
+                                    <p class="font-semibold text-gray-900 dark:text-white">Manhattan Showroom</p>
+                                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">123 5th Ave, New York, NY</p>
+                                </div>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-500/20">Main</span>
+                            </div>
+                            <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+                                <div class="flex items-center gap-2 text-gray-600 dark:text-gray-300"><i class="fas fa-clock text-primary"></i><span>Mon–Sat: 9:00–20:00</span></div>
+                                <div class="flex items-center gap-2 text-gray-600 dark:text-gray-300"><i class="fas fa-phone text-primary"></i><span>+1 234 567 890</span></div>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+                            <div>
+                                <p class="font-semibold text-gray-900 dark:text-white">Brooklyn Delivery Hub</p>
+                                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">88 Kent Ave, Brooklyn, NY</p>
+                            </div>
+                            <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+                                <div class="flex items-center gap-2 text-gray-600 dark:text-gray-300"><i class="fas fa-clock text-primary"></i><span>Mon–Fri: 10:00–18:00</span></div>
+                                <div class="flex items-center gap-2 text-gray-600 dark:text-gray-300"><i class="fas fa-truck text-primary"></i><span>Pickup & delivery</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+                            <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                                <div class="flex items-center justify-between gap-3">
+                                    <p class="font-semibold text-gray-900 dark:text-white">Map</p>
+                                    <span class="text-sm text-gray-600 dark:text-gray-400">(Placeholder)</span>
+                                </div>
+                            </div>
+                            <div class="h-72 sm:h-96 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto">
+                                        <i class="fas fa-map-location-dot text-xl"></i>
+                                    </div>
+                                    <p class="mt-3 font-semibold text-gray-900 dark:text-white">Map integration</p>
+                                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Add Google Maps / Mapbox later if needed.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-14 sm:py-16 bg-white dark:bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-5">
+                        <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">Contact</h2>
+                        <p class="mt-2 text-gray-600 dark:text-gray-400">Send a message and we’ll get back quickly.</p>
+
+                        <div class="mt-6 space-y-4">
+                            <div class="bg-gray-50 dark:bg-gray-700/40 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center"><i class="fas fa-phone"></i></div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900 dark:text-white">Phone</p>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">+1 234 567 890</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Mon–Sat, 9:00–20:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-gray-700/40 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex items-center justify-center"><i class="fab fa-whatsapp"></i></div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900 dark:text-white">WhatsApp</p>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">Chat with sales team</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Avg response ~ 9 min</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 dark:bg-gray-700/40 rounded-2xl p-6 border border-gray-200 dark:border-gray-700">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 flex items-center justify-center"><i class="fas fa-envelope"></i></div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900 dark:text-white">Email</p>
+                                        <p class="text-sm text-gray-600 dark:text-gray-300">support@masterautogroup.com</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">Replies within business hours</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <div class="bg-gray-50 dark:bg-gray-700/40 rounded-2xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700">
+                            <div class="flex items-start justify-between gap-4">
+                                <div>
+                                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Send us a message</h3>
+                                    <p class="mt-1 text-gray-600 dark:text-gray-300">Tell us what you’re looking for and we’ll respond with options.</p>
+                                </div>
+                                <span id="contactStatus" class="hidden text-sm font-semibold text-emerald-700 dark:text-emerald-300">Sent</span>
+                            </div>
+
+                            <form id="contactForm" class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full name</label>
+                                    <input name="fullName" type="text" required class="w-full bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 rounded-xl px-3 py-2 form-input-transition focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50" placeholder="John Doe">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone</label>
+                                    <input name="phone" type="tel" required class="w-full bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 rounded-xl px-3 py-2 form-input-transition focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50" placeholder="+1 234 567 890">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                                    <input name="email" type="email" required class="w-full bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 rounded-xl px-3 py-2 form-input-transition focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50" placeholder="you@example.com">
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Message</label>
+                                    <textarea name="message" rows="5" required class="w-full bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 rounded-xl px-3 py-2 form-input-transition focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50" placeholder="I’m interested in a certified SUV under $45k..."></textarea>
+                                </div>
+                                <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                                    <p id="contactError" class="hidden text-sm font-medium text-rose-600 dark:text-rose-400">Please fill in all required fields.</p>
+                                    <button type="submit" class="inline-flex items-center justify-center px-8 py-3 rounded-full text-white bg-gradient-to-r from-primary to-secondary hover:opacity-90 transition-all shadow-lg">
+                                        <i class="fas fa-paper-plane mr-2"></i>
+                                        Send message
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-10 border-t border-gray-200 dark:border-gray-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-car-side text-primary mr-2"></i>
+                        <span class="font-semibold text-gray-900 dark:text-white">CarSocial</span>
+                        <span class="ml-3 text-sm text-gray-600 dark:text-gray-400">Master Company profile</span>
+                    </div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400">© 2026 CarSocial. All rights reserved.</div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+        const icon = darkModeToggle?.querySelector('i');
+
+        if (localStorage.getItem('darkMode') === 'true') {
+            html.classList.add('dark');
+            icon?.classList.remove('fa-moon');
+            icon?.classList.add('fa-sun');
+        }
+
+        darkModeToggle?.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('darkMode', isDark);
+            if (icon) {
+                icon.classList.toggle('fa-moon', !isDark);
+                icon.classList.toggle('fa-sun', isDark);
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn?.addEventListener('click', () => {
+            mobileMenu?.classList.toggle('hidden');
+        });
+
+        const contactForm = document.getElementById('contactForm');
+        const contactError = document.getElementById('contactError');
+        const contactStatus = document.getElementById('contactStatus');
+
+        contactForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const form = e.target;
+            const fullName = form.fullName?.value?.trim();
+            const phone = form.phone?.value?.trim();
+            const email = form.email?.value?.trim();
+            const message = form.message?.value?.trim();
+
+            const isValid = !!(fullName && phone && email && message);
+
+            if (!isValid) {
+                contactError?.classList.remove('hidden');
+                contactStatus?.classList.add('hidden');
+                return;
+            }
+
+            contactError?.classList.add('hidden');
+            contactStatus?.classList.remove('hidden');
+
+            setTimeout(() => {
+                contactStatus?.classList.add('hidden');
+                form.reset();
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

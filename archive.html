@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Archive - CarSocial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%);
+        }
+
+        /* Custom select styles */
+        .custom-select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+
+        /* Remove number input spinners */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none;
+            appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+        }
+
+        /* Custom transitions */
+        .form-input-transition {
+            transition: all 0.2s ease-in-out;
+        }
+
+        .form-input-transition:focus {
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Card hover effect */
+        .card-hover {
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .card-hover:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.1);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <!-- Navbar -->
+    <nav class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <!-- Logo and primary nav -->
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="text-2xl font-bold text-primary dark:text-white flex items-center">
+                            <i class="fas fa-car-side mr-2 animate-float"></i>
+                            <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">CarSocial</span>
+                        </a>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a href="index.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+                            Home
+                        </a>
+                        <a href="archive.html" class="border-primary text-gray-900 dark:text-white inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium hover:text-primary transition-colors">
+                            Car Archive
+                        </a>
+                        <a href="payments.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+                            Payments
+                        </a>
+                        <a href="#" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">
+                            About Us
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right side buttons -->
+                <div class="flex items-center">
+                    <button id="darkModeToggle" class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary focus:outline-none transition-colors">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    <div class="hidden md:flex md:items-center md:space-x-4 ml-4">
+                        <a href="signin.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Sign In</a>
+                        <a href="signup.html" class="bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white px-6 py-2 rounded-full text-sm font-medium transition-all shadow-lg hover:shadow-xl">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Mobile Filter Toggle -->
+            <div class="lg:hidden mb-4">
+                <button id="filterToggle" class="w-full flex items-center justify-between bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md">
+                    <span class="text-gray-900 dark:text-white font-medium">Filters</span>
+                    <i class="fas fa-filter text-primary"></i>
+                </button>
+            </div>
+
+            <!-- Filters Section -->
+            <div id="filterSection" class="hidden lg:block bg-white dark:bg-gray-800 rounded-xl p-6 mb-8 shadow-lg">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Brand and Model -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Brand</label>
+                            <select class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 dark:hover:border-primary/30 focus:outline-none focus:border-primary/50 dark:focus:border-primary/50 focus:ring-2 focus:ring-primary/20 dark:focus:ring-primary/20 custom-select">
+                                <option value="">All Brands</option>
+                                <option value="bmw">BMW</option>
+                                <option value="mercedes">Mercedes</option>
+                                <option value="audi">Audi</option>
+                                <option value="toyota">Toyota</option>
+                                <option value="honda">Honda</option>
+                                <option value="porsche">Porsche</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Model</label>
+                            <select class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 dark:hover:border-primary/30 focus:outline-none focus:border-primary/50 dark:focus:border-primary/50 focus:ring-2 focus:ring-primary/20 dark:focus:ring-primary/20 custom-select">
+                                <option value="">Select Model</option>
+                                <option value="m3">M3</option>
+                                <option value="m4">M4</option>
+                                <option value="m5">M5</option>
+                                <option value="amg-gt">AMG GT</option>
+                                <option value="911">911</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Price Range</label>
+                        <div class="flex space-x-4">
+                            <div class="flex-1">
+                                <label class="text-xs text-gray-500 dark:text-gray-400">Min</label>
+                                <div class="mt-1 relative rounded-lg">
+                                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 dark:text-gray-400">$</span>
+                                    <input type="number" class="form-input-transition w-full pl-7 p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 dark:hover:border-primary/30 focus:outline-none focus:border-primary/50 dark:focus:border-primary/50 focus:ring-2 focus:ring-primary/20 dark:focus:ring-primary/20" placeholder="0">
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <label class="text-xs text-gray-500 dark:text-gray-400">Max</label>
+                                <div class="mt-1 relative rounded-lg">
+                                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 dark:text-gray-400">$</span>
+                                    <input type="number" class="form-input-transition w-full pl-7 p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 dark:hover:border-primary/30 focus:outline-none focus:border-primary/50 dark:focus:border-primary/50 focus:ring-2 focus:ring-primary/20 dark:focus:ring-primary/20" placeholder="1000000">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Year Range -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Year Range</label>
+                        <div class="flex space-x-4">
+                            <div class="flex-1">
+                                <label class="text-xs text-gray-500 dark:text-gray-400">From</label>
+                                <input type="number" class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 dark:hover:border-primary/30 focus:outline-none focus:border-primary/50 dark:focus:border-primary/50 focus:ring-2 focus:ring-primary/20 dark:focus:ring-primary/20" placeholder="2000" min="1900" max="2025">
+                            </div>
+                            <div class="flex-1">
+                                <label class="text-xs text-gray-500 dark:text-gray-400">To</label>
+                                <input type="number" class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 dark:hover:border-primary/30 focus:outline-none focus:border-primary/50 dark:focus:border-primary/50 focus:ring-2 focus:ring-primary/20 dark:focus:ring-primary/20" placeholder="2025" min="1900" max="2025">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Drive Type and Transmission -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Drive Type</label>
+                            <select class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 dark:hover:border-primary/30 focus:outline-none focus:border-primary/50 dark:focus:border-primary/50 focus:ring-2 focus:ring-primary/20 dark:focus:ring-primary/20 custom-select">
+                                <option value="">All Drive Types</option>
+                                <option value="awd">AWD (All-Wheel Drive)</option>
+                                <option value="fwd">FWD (Front-Wheel Drive)</option>
+                                <option value="rwd">RWD (Rear-Wheel Drive)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Transmission</label>
+                            <select class="form-input-transition w-full p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 hover:border-primary/30 dark:hover:border-primary/30 focus:outline-none focus:border-primary/50 dark:focus:border-primary/50 focus:ring-2 focus:ring-primary/20 dark:focus:ring-primary/20 custom-select">
+                                <option value="">All Transmissions</option>
+                                <option value="automatic">Automatic</option>
+                                <option value="manual">Manual</option>
+                                <option value="robot">Robotic</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Apply Filters Button -->
+                    <div class="flex items-end lg:col-span-4">
+                        <button class="w-full bg-gradient-to-r from-primary to-secondary text-white py-2 px-4 rounded-lg hover:opacity-90 transition-all flex items-center justify-center space-x-2">
+                            <i class="fas fa-search"></i>
+                            <span>Apply Filters</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cars Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Car Card 1 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="BMW M4" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="price-tag text-white px-4 py-2 rounded-full font-semibold">$75,000</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">BMW M4 Competition</h3>
+                                <p class="text-gray-600 dark:text-gray-400">2023 • 1,500 miles</p>
+                            </div>
+                            <button class="text-primary hover:text-secondary">
+                                <i class="fas fa-heart text-xl"></i>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-gas-pump mr-2"></i>
+                                <span>Gasoline</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-cog mr-2"></i>
+                                <span>Automatic</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-horse mr-2"></i>
+                                <span>503 HP</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-road mr-2"></i>
+                                <span>RWD</span>
+                            </div>
+                        </div>
+                        <a href="#" class="block w-full text-center bg-gradient-to-r from-primary to-secondary text-white py-2 rounded-lg hover:opacity-90 transition-all">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Car Card 2 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1617654112368-307921291f42?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Mercedes AMG GT" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="price-tag text-white px-4 py-2 rounded-full font-semibold">$95,000</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Mercedes-AMG GT</h3>
+                                <p class="text-gray-600 dark:text-gray-400">2023 • 500 miles</p>
+                            </div>
+                            <button class="text-primary hover:text-secondary">
+                                <i class="fas fa-heart text-xl"></i>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-gas-pump mr-2"></i>
+                                <span>Gasoline</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-cog mr-2"></i>
+                                <span>Automatic</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-horse mr-2"></i>
+                                <span>577 HP</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-road mr-2"></i>
+                                <span>AWD</span>
+                            </div>
+                        </div>
+                        <a href="#" class="block w-full text-center bg-gradient-to-r from-primary to-secondary text-white py-2 rounded-lg hover:opacity-90 transition-all">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Car Card 3 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg card-hover">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1614200187524-dc4b892acf16?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Porsche 911" class="w-full h-48 object-cover">
+                        <div class="absolute top-4 right-4">
+                            <span class="price-tag text-white px-4 py-2 rounded-full font-semibold">$135,000</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Porsche 911 GT3</h3>
+                                <p class="text-gray-600 dark:text-gray-400">2023 • 250 miles</p>
+                            </div>
+                            <button class="text-primary hover:text-secondary">
+                                <i class="fas fa-heart text-xl"></i>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-gas-pump mr-2"></i>
+                                <span>Gasoline</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-cog mr-2"></i>
+                                <span>Manual</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-horse mr-2"></i>
+                                <span>502 HP</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-road mr-2"></i>
+                                <span>RWD</span>
+                            </div>
+                        </div>
+                        <a href="#" class="block w-full text-center bg-gradient-to-r from-primary to-secondary text-white py-2 rounded-lg hover:opacity-90 transition-all">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-center items-center space-x-2 mb-8">
+                <button class="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="px-4 py-2 rounded-lg bg-primary text-white">1</button>
+                <button class="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">2</button>
+                <button class="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">3</button>
+                <button class="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+
+        darkModeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+        });
+
+        // Filter toggle for mobile
+        const filterToggle = document.getElementById('filterToggle');
+        const filterSection = document.getElementById('filterSection');
+
+        filterToggle.addEventListener('click', () => {
+            filterSection.classList.toggle('hidden');
+            // Add smooth animation
+            if (!filterSection.classList.contains('hidden')) {
+                filterSection.style.maxHeight = filterSection.scrollHeight + 'px';
+                filterSection.style.opacity = '1';
+            } else {
+                filterSection.style.maxHeight = '0';
+                filterSection.style.opacity = '0';
+            }
+        });
+
+        // Add transition styles
+        filterSection.style.transition = 'all 0.3s ease-in-out';
+        filterSection.style.overflow = 'hidden';
+    </script>
+</body>
+</html>

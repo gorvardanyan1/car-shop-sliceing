@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - BMW M4 Competition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .image-gallery-thumb {
+            transition: all 0.3s ease;
+        }
+
+        .image-gallery-thumb:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="text-2xl font-bold text-primary">CarShop</a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <button id="darkModeToggle" class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Breadcrumb -->
+            <nav class="flex mb-8" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                    <li class="inline-flex items-center">
+                        <a href="index.html" class="text-gray-500 dark:text-gray-400 hover:text-primary">Home</a>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                            <a href="archive.html" class="text-gray-500 dark:text-gray-400 hover:text-primary">Cars</a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                            <span class="text-gray-900 dark:text-white">BMW M4 Competition</span>
+                        </div>
+                    </li>
+                </ol>
+            </nav>
+
+            <!-- Car Details -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Image Gallery -->
+                <div class="space-y-4">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738" alt="BMW M4 Competition" class="w-full h-[400px] object-cover">
+                    </div>
+                    <div class="grid grid-cols-4 gap-4">
+                        <div class="image-gallery-thumb bg-white dark:bg-gray-800 rounded-lg overflow-hidden cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738" alt="Front View" class="w-full h-20 object-cover">
+                        </div>
+                        <div class="image-gallery-thumb bg-white dark:bg-gray-800 rounded-lg overflow-hidden cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a" alt="Side View" class="w-full h-20 object-cover">
+                        </div>
+                        <div class="image-gallery-thumb bg-white dark:bg-gray-800 rounded-lg overflow-hidden cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1619362280286-f1f8f4112a6f" alt="Interior" class="w-full h-20 object-cover">
+                        </div>
+                        <div class="image-gallery-thumb bg-white dark:bg-gray-800 rounded-lg overflow-hidden cursor-pointer">
+                            <img src="https://images.unsplash.com/photo-1619362280286-f1f8f4112a6f" alt="Back View" class="w-full h-20 object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Car Information -->
+                <div class="space-y-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+                        <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">BMW M4 Competition</h1>
+                        <div class="price-tag inline-block px-4 py-2 rounded-lg text-white text-xl font-semibold mb-6">
+                            $84,900
+                        </div>
+                        
+                        <!-- Specifications Grid -->
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-calendar-alt mr-2"></i>
+                                <span>2023</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-road mr-2"></i>
+                                <span>RWD</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-tachometer-alt mr-2"></i>
+                                <span>15,000 miles</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-gas-pump mr-2"></i>
+                                <span>Gasoline</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-horse mr-2"></i>
+                                <span>503 HP</span>
+                            </div>
+                            <div class="flex items-center text-gray-600 dark:text-gray-400">
+                                <i class="fas fa-cog mr-2"></i>
+                                <span>Automatic</span>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-6">
+                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Description</h2>
+                            <p class="text-gray-600 dark:text-gray-400">
+                                The BMW M4 Competition combines luxury with raw power, featuring a twin-turbocharged 3.0-liter inline-six engine. This particular model comes with premium features including:
+                            </p>
+                            <ul class="list-disc list-inside text-gray-600 dark:text-gray-400 mt-2 space-y-1">
+                                <li>M Sport differential</li>
+                                <li>Adaptive M suspension</li>
+                                <li>Carbon fiber roof</li>
+                                <li>M Sport seats with illuminated M4 logo</li>
+                                <li>Harman Kardon surround sound system</li>
+                                <li>BMW Live Cockpit Professional</li>
+                            </ul>
+                        </div>
+
+                        <!-- Contact Button -->
+                        <button class="w-full bg-gradient-to-r from-primary to-secondary text-white py-3 rounded-lg hover:opacity-90 transition-all flex items-center justify-center space-x-2">
+                            <i class="fas fa-phone"></i>
+                            <span>Contact Seller</span>
+                        </button>
+                    </div>
+
+                    <!-- Price History -->
+                    <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+                        <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Price History</h2>
+                        <canvas id="priceHistoryChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Details -->
+            <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Features -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+                    <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Features</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-3">
+                            <h3 class="font-medium text-gray-900 dark:text-white">Safety</h3>
+                            <ul class="text-gray-600 dark:text-gray-400 space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Adaptive Cruise Control
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Lane Departure Warning
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Blind Spot Detection
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="space-y-3">
+                            <h3 class="font-medium text-gray-900 dark:text-white">Comfort</h3>
+                            <ul class="text-gray-600 dark:text-gray-400 space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Heated Seats
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Wireless Charging
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Premium Sound System
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service History -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg">
+                    <h2 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Service History</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                                <i class="fas fa-wrench text-primary"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-900 dark:text-white">Regular Maintenance</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Oil change, filters, and inspection</p>
+                                <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">January 15, 2024 • 12,000 miles</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                                <i class="fas fa-car text-primary"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-900 dark:text-white">Brake Service</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Brake pad replacement</p>
+                                <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">December 1, 2023 • 10,500 miles</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+
+        darkModeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+        });
+
+        // Price History Chart
+        const ctx = document.getElementById('priceHistoryChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb'],
+                datasets: [{
+                    label: 'Price History',
+                    data: [89900, 87500, 86000, 85500, 84900, 84900],
+                    borderColor: '#3B82F6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value.toLocaleString();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

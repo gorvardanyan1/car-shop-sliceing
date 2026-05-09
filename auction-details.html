@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auction Details - CarSocial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        * { font-family: 'Poppins', sans-serif; }
+
+        .price-tag { background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%); }
+
+        .image-gallery-thumb { transition: all 0.3s ease; }
+        .image-gallery-thumb:hover { transform: scale(1.05); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+
+        .form-input-transition { transition: all 0.2s ease-in-out; }
+        .form-input-transition:focus { box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.12); }
+
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%{transform:translateY(0)} 50%{transform:translateY(-10px)} 100%{transform:translateY(0)} }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { primary: '#3B82F6', secondary: '#1E40AF' } } }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+    <nav class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="text-2xl font-bold text-primary dark:text-white flex items-center">
+                            <i class="fas fa-car-side mr-2 animate-float"></i>
+                            <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">CarSocial</span>
+                        </a>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a href="index.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="archive.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">Car Archive</a>
+                        <a href="live-auctions.html" class="border-primary text-gray-900 dark:text-white inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">Live Auctions</a>
+                        <a href="payments.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">Payments</a>
+                        <a href="master-company.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">Master Company</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center">
+                    <button id="darkModeToggle" class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary focus:outline-none transition-colors" aria-label="Toggle dark mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="hidden md:flex md:items-center md:space-x-4 ml-4">
+                        <a href="signin.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Sign In</a>
+                        <a href="signup.html" class="bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white px-6 py-2 rounded-full text-sm font-medium transition-all shadow-lg hover:shadow-xl">Sign Up</a>
+                    </div>
+                    <div class="flex items-center sm:hidden ml-4">
+                        <button id="mobileMenuBtn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-primary focus:outline-none transition-colors" aria-expanded="false" aria-controls="mobileMenu">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden sm:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md">
+                <a href="index.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Home</a>
+                <a href="archive.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Car Archive</a>
+                <a href="live-auctions.html" class="bg-primary text-white block px-3 py-2 rounded-md text-base font-medium">Live Auctions</a>
+                <a href="payments.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Payments</a>
+                <a href="master-company.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Master Company</a>
+                <a href="signin.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Sign In</a>
+                <a href="signup.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex mb-8" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                    <li class="inline-flex items-center">
+                        <a href="live-auctions.html" class="text-gray-500 dark:text-gray-400 hover:text-primary">Live Auctions</a>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fas fa-chevron-right text-gray-400 mx-2"></i>
+                            <span id="crumbTitle" class="text-gray-900 dark:text-white font-semibold">Auction</span>
+                        </div>
+                    </li>
+                </ol>
+            </nav>
+
+            <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-sm">
+                        <i class="fas fa-gavel text-primary"></i>
+                        <span class="text-sm font-semibold text-gray-700 dark:text-gray-200">Lot <span id="lotNumber">—</span></span>
+                    </div>
+                    <h1 id="title" class="mt-4 text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">Auction details</h1>
+                    <div class="mt-3 flex flex-wrap items-center gap-3">
+                        <span id="statusBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Live</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700"><i class="fas fa-clock mr-1"></i><span id="timeLeft">--:--:--</span></span>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20"><i class="fas fa-location-dot mr-1"></i><span id="location">—</span></span>
+                        <span id="damageBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 border border-gray-500/10">—</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="watchBtn" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full border-2 border-rose-500 text-rose-600 dark:text-rose-400 hover:bg-rose-500 hover:text-white transition-colors font-semibold">
+                        <i id="watchIcon" class="far fa-heart mr-2"></i>
+                        Watch
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <section class="lg:col-span-7">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+                        <img id="mainImage" src="" alt="Auction vehicle" class="w-full h-[360px] sm:h-[420px] object-cover">
+                    </div>
+                    <div id="thumbs" class="mt-4 grid grid-cols-4 gap-4"></div>
+
+                    <div class="mt-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+                        <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Vehicle info</h2>
+                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                            <div class="flex items-center gap-2 text-gray-600 dark:text-gray-300"><i class="fas fa-calendar text-primary"></i><span id="year">—</span></div>
+                            <div class="flex items-center gap-2 text-gray-600 dark:text-gray-300"><i class="fas fa-road text-primary"></i><span id="mileage">—</span></div>
+                            <div class="flex items-center gap-2 text-gray-600 dark:text-gray-300"><i class="fas fa-gas-pump text-primary"></i><span id="fuel">—</span></div>
+                            <div class="flex items-center gap-2 text-gray-600 dark:text-gray-300"><i class="fas fa-gears text-primary"></i><span id="transmission">—</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="lg:col-span-5 space-y-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+                        <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                            <div class="flex items-start justify-between gap-4">
+                                <div>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Current bid</p>
+                                    <p id="currentBid" class="mt-1 text-4xl font-extrabold text-gray-900 dark:text-white">$0</p>
+                                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Minimum next bid: <span id="minNext" class="font-semibold text-gray-900 dark:text-white">$0</span></p>
+                                </div>
+                                <div class="text-right">
+                                    <span id="timeChip" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700">
+                                        <i class="fas fa-clock mr-1"></i>
+                                        <span id="timeLeftChip">--:--:--</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 space-y-4">
+                            <div class="grid grid-cols-2 gap-3">
+                                <button id="bidPlus1" class="bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white transition-all rounded-full px-4 py-2.5 text-sm font-semibold shadow-lg"><i class="fas fa-gavel mr-2"></i>+1 step</button>
+                                <button id="bidPlus2" class="border-2 border-primary text-primary hover:bg-primary hover:text-white transition-colors rounded-full px-4 py-2.5 text-sm font-semibold">+2 steps</button>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Custom bid</label>
+                                <div class="flex gap-3">
+                                    <div class="flex-1 relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500 dark:text-gray-400">$</span>
+                                        <input id="customBid" type="number" class="w-full pl-7 pr-3 py-2 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-600 form-input-transition focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/50" placeholder="Enter amount">
+                                    </div>
+                                    <button id="placeCustom" class="bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white transition-all rounded-full px-6 py-2.5 text-sm font-semibold shadow-lg">Bid</button>
+                                </div>
+                                <p id="bidError" class="hidden mt-2 text-sm font-semibold text-rose-600 dark:text-rose-400">Bid must be at least the minimum next bid.</p>
+                            </div>
+
+                            <div class="rounded-xl bg-gray-50 dark:bg-gray-700/40 border border-gray-200 dark:border-gray-700 p-5">
+                                <div class="flex items-center justify-between">
+                                    <p class="text-sm font-semibold text-gray-900 dark:text-white">Buy It Now</p>
+                                    <span id="buyNow" class="price-tag text-white text-xs font-semibold px-3 py-1 rounded-full">$0</span>
+                                </div>
+                                <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">Buy instantly and end the auction in this demo.</p>
+                                <button id="buyNowBtn" class="mt-4 w-full border-2 border-emerald-500 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500 hover:text-white transition-colors rounded-full px-6 py-2.5 text-sm font-semibold"><i class="fas fa-bolt mr-2"></i>Buy now</button>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <a href="live-auctions.html" class="text-sm font-semibold text-primary hover:text-secondary transition-colors">Back to listings</a>
+                                <button id="clearLot" class="text-sm font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 transition-colors">Clear lot state</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+                        <div class="p-6 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">Bid history</h2>
+                            <span id="bidCount" class="text-sm font-semibold text-gray-600 dark:text-gray-300">0 bids</span>
+                        </div>
+                        <div class="p-6">
+                            <div id="history" class="space-y-3"></div>
+                            <div id="noHistory" class="hidden text-sm text-gray-600 dark:text-gray-400">No bids yet. Be the first!</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const STORAGE_KEYS = {
+            darkMode: 'darkMode',
+            watchlist: 'auctionWatchlist',
+            bids: 'auctionBids',
+            purchases: 'auctionPurchases'
+        };
+
+        const formatMoney = (n) => {
+            const num = Number(n || 0);
+            return '$' + num.toLocaleString(undefined, { maximumFractionDigits: 0 });
+        };
+
+        const formatTimeLeft = (ms) => {
+            const total = Math.max(0, Math.floor(ms / 1000));
+            const d = Math.floor(total / 86400);
+            const h = Math.floor((total % 86400) / 3600);
+            const m = Math.floor((total % 3600) / 60);
+            const s = total % 60;
+            const pad = (v) => String(v).padStart(2, '0');
+            if (d > 0) return `${d}d ${pad(h)}:${pad(m)}:${pad(s)}`;
+            return `${pad(h)}:${pad(m)}:${pad(s)}`;
+        };
+
+        const now = () => Date.now();
+
+        const seedAuctions = () => {
+            const base = now();
+            return [
+                {
+                    id: 'lot-101',
+                    lotNumber: '101-8821',
+                    createdAt: base - 1000 * 60 * 60 * 2,
+                    title: 'BMW M4 Competition',
+                    brand: 'bmw',
+                    model: 'm4',
+                    year: 2023,
+                    mileage: 15000,
+                    location: 'New York, USA',
+                    damage: 'Front damage',
+                    fuel: 'Gasoline',
+                    transmission: 'Automatic',
+                    currentBid: 18500,
+                    minIncrement: 250,
+                    buyNow: 37900,
+                    endTime: base + 1000 * 60 * 28,
+                    images: [
+                        'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=80',
+                        'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=80'
+                    ]
+                },
+                {
+                    id: 'lot-102',
+                    lotNumber: '102-4430',
+                    createdAt: base - 1000 * 60 * 60 * 5,
+                    title: 'Mercedes-AMG GT',
+                    brand: 'mercedes',
+                    model: 'amg gt',
+                    year: 2022,
+                    mileage: 8500,
+                    location: 'Los Angeles, USA',
+                    damage: 'Hail',
+                    fuel: 'Gasoline',
+                    transmission: 'Automatic',
+                    currentBid: 24200,
+                    minIncrement: 500,
+                    buyNow: 52000,
+                    endTime: base + 1000 * 60 * 12,
+                    images: [
+                        'https://images.unsplash.com/photo-1617654112368-307921291f42?auto=format&fit=crop&w=1800&q=80',
+                        'https://images.unsplash.com/photo-1619767886558-efdc259cde1d?auto=format&fit=crop&w=1800&q=80'
+                    ]
+                },
+                {
+                    id: 'lot-103',
+                    lotNumber: '103-0199',
+                    createdAt: base - 1000 * 60 * 60 * 1,
+                    title: 'Porsche 911 Carrera',
+                    brand: 'porsche',
+                    model: '911',
+                    year: 2023,
+                    mileage: 5200,
+                    location: 'Dallas, USA',
+                    damage: 'Rear damage',
+                    fuel: 'Gasoline',
+                    transmission: 'Automatic',
+                    currentBid: 50100,
+                    minIncrement: 1000,
+                    buyNow: 99500,
+                    endTime: base + 1000 * 60 * 65,
+                    images: [
+                        'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1800&q=80',
+                        'https://images.unsplash.com/photo-1614200179396-2bdb1e555733?auto=format&fit=crop&w=1800&q=80'
+                    ]
+                },
+                {
+                    id: 'lot-104',
+                    lotNumber: '104-5512',
+                    createdAt: base - 1000 * 60 * 60 * 8,
+                    title: 'Audi RS7 Sportback',
+                    brand: 'audi',
+                    model: 'rs7',
+                    year: 2021,
+                    mileage: 24000,
+                    location: 'New York, USA',
+                    damage: 'Side damage',
+                    fuel: 'Hybrid',
+                    transmission: 'Automatic',
+                    currentBid: 12900,
+                    minIncrement: 250,
+                    buyNow: 28900,
+                    endTime: base + 1000 * 60 * 6,
+                    images: [
+                        'https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1800&q=80'
+                    ]
+                },
+                {
+                    id: 'lot-105',
+                    lotNumber: '105-7731',
+                    createdAt: base - 1000 * 60 * 30,
+                    title: 'Toyota Camry Hybrid',
+                    brand: 'toyota',
+                    model: 'camry',
+                    year: 2020,
+                    mileage: 54000,
+                    location: 'Dallas, USA',
+                    damage: 'Front damage',
+                    fuel: 'Hybrid',
+                    transmission: 'Automatic',
+                    currentBid: 4200,
+                    minIncrement: 100,
+                    buyNow: 9400,
+                    endTime: base + 1000 * 60 * 140,
+                    images: [
+                        'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=80'
+                    ]
+                }
+            ];
+        };
+
+        const loadJson = (key, fallback) => {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                return JSON.parse(raw);
+            } catch {
+                return fallback;
+            }
+        };
+
+        const saveJson = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+        const getWatchlist = () => new Set(loadJson(STORAGE_KEYS.watchlist, []));
+        const setWatchlist = (set) => saveJson(STORAGE_KEYS.watchlist, Array.from(set));
+
+        const getBidState = () => loadJson(STORAGE_KEYS.bids, {});
+        const setBidState = (obj) => saveJson(STORAGE_KEYS.bids, obj);
+
+        const getPurchases = () => new Set(loadJson(STORAGE_KEYS.purchases, []));
+        const setPurchases = (set) => saveJson(STORAGE_KEYS.purchases, Array.from(set));
+
+        const getEffectiveBid = (auction) => {
+            const bidState = getBidState();
+            const stored = bidState?.[auction.id]?.currentBid;
+            return typeof stored === 'number' ? stored : auction.currentBid;
+        };
+
+        const isEnded = (auction) => {
+            const purchases = getPurchases();
+            if (purchases.has(auction.id)) return true;
+            return now() >= auction.endTime;
+        };
+
+        const pushBid = (auctionId, amount) => {
+            const bidState = getBidState();
+            const entry = bidState[auctionId] || { currentBid: 0, history: [] };
+            entry.currentBid = amount;
+            entry.history = entry.history || [];
+            entry.history.unshift({ amount, at: now() });
+            bidState[auctionId] = entry;
+            setBidState(bidState);
+        };
+
+        const initDarkMode = () => {
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const html = document.documentElement;
+            const icon = darkModeToggle?.querySelector('i');
+
+            if (localStorage.getItem(STORAGE_KEYS.darkMode) === 'true') {
+                html.classList.add('dark');
+                icon?.classList.remove('fa-moon');
+                icon?.classList.add('fa-sun');
+            }
+
+            darkModeToggle?.addEventListener('click', () => {
+                html.classList.toggle('dark');
+                const isDark = html.classList.contains('dark');
+                localStorage.setItem(STORAGE_KEYS.darkMode, isDark);
+                if (icon) {
+                    icon.classList.toggle('fa-moon', !isDark);
+                    icon.classList.toggle('fa-sun', isDark);
+                }
+            });
+        };
+
+        const initMobileMenu = () => {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn?.addEventListener('click', () => mobileMenu?.classList.toggle('hidden'));
+        };
+
+        const getQueryId = () => {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('id');
+        };
+
+        const damageBadgeClass = (damageText) => {
+            const base = 'px-3 py-1 rounded-full text-xs font-semibold border';
+            const t = String(damageText || '').toLowerCase();
+            if (t.includes('hail')) return `${base} bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/20`;
+            if (t.includes('rear')) return `${base} bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/20`;
+            if (t.includes('side')) return `${base} bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/20`;
+            return `${base} bg-gray-900/5 dark:bg-white/10 text-gray-700 dark:text-gray-200 border-gray-500/10`;
+        };
+
+        const renderGallery = (auction) => {
+            const mainImage = document.getElementById('mainImage');
+            const thumbs = document.getElementById('thumbs');
+
+            const setMain = (src) => {
+                mainImage.src = src;
+            };
+
+            setMain(auction.images[0]);
+
+            thumbs.innerHTML = auction.images.map((src) => `
+                <button type="button" class="image-gallery-thumb bg-white dark:bg-gray-800 rounded-xl overflow-hidden cursor-pointer border border-gray-200 dark:border-gray-700" data-src="${src}">
+                    <img src="${src}" alt="Thumbnail" class="w-full h-20 object-cover">
+                </button>
+            `).join('');
+
+            thumbs.querySelectorAll('[data-src]').forEach((btn) => {
+                btn.addEventListener('click', () => setMain(btn.getAttribute('data-src')));
+            });
+        };
+
+        const renderHistory = (auction) => {
+            const bidState = getBidState();
+            const entry = bidState?.[auction.id] || { history: [] };
+            const history = entry.history || [];
+
+            const container = document.getElementById('history');
+            const noHistory = document.getElementById('noHistory');
+            const bidCount = document.getElementById('bidCount');
+
+            bidCount.textContent = `${history.length} bids`;
+
+            if (!history.length) {
+                container.innerHTML = '';
+                noHistory.classList.remove('hidden');
+                return;
+            }
+
+            noHistory.classList.add('hidden');
+
+            container.innerHTML = history.slice(0, 12).map((h, idx) => {
+                const dt = new Date(h.at);
+                const label = dt.toLocaleString();
+                return `
+                    <div class="flex items-center justify-between rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/40 p-4">
+                        <div class="min-w-0">
+                            <p class="font-semibold text-gray-900 dark:text-white">${formatMoney(h.amount)}</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 truncate">${label}</p>
+                        </div>
+                        <span class="text-xs font-semibold text-gray-600 dark:text-gray-300">#${history.length - idx}</span>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        const renderBidPanel = (auction) => {
+            const ended = isEnded(auction);
+            const current = getEffectiveBid(auction);
+            const minNext = current + auction.minIncrement;
+
+            document.getElementById('currentBid').textContent = formatMoney(current);
+            document.getElementById('minNext').textContent = formatMoney(minNext);
+            document.getElementById('buyNow').textContent = formatMoney(auction.buyNow);
+
+            const bidPlus1 = document.getElementById('bidPlus1');
+            const bidPlus2 = document.getElementById('bidPlus2');
+            const placeCustom = document.getElementById('placeCustom');
+            const buyNowBtn = document.getElementById('buyNowBtn');
+            const bidError = document.getElementById('bidError');
+
+            const setDisabled = (btn, disabled) => {
+                btn.disabled = disabled;
+                btn.classList.toggle('opacity-60', disabled);
+                btn.classList.toggle('cursor-not-allowed', disabled);
+            };
+
+            setDisabled(bidPlus1, ended);
+            setDisabled(bidPlus2, ended);
+            setDisabled(placeCustom, ended);
+            setDisabled(buyNowBtn, ended);
+
+            bidError.classList.add('hidden');
+
+            bidPlus1.onclick = () => {
+                if (ended) return;
+                pushBid(auction.id, current + auction.minIncrement);
+                sync(auction);
+            };
+
+            bidPlus2.onclick = () => {
+                if (ended) return;
+                pushBid(auction.id, current + auction.minIncrement * 2);
+                sync(auction);
+            };
+
+            placeCustom.onclick = () => {
+                if (ended) return;
+                const raw = document.getElementById('customBid').value;
+                const amount = Number(raw);
+                if (!Number.isFinite(amount) || amount < minNext) {
+                    bidError.classList.remove('hidden');
+                    return;
+                }
+                pushBid(auction.id, amount);
+                document.getElementById('customBid').value = '';
+                sync(auction);
+            };
+
+            buyNowBtn.onclick = () => {
+                if (ended) return;
+                const purchases = getPurchases();
+                purchases.add(auction.id);
+                setPurchases(purchases);
+                sync(auction);
+            };
+        };
+
+        const renderWatch = (auction) => {
+            const watchBtn = document.getElementById('watchBtn');
+            const watchIcon = document.getElementById('watchIcon');
+
+            const watch = getWatchlist();
+            const watched = watch.has(auction.id);
+
+            watchIcon.className = `${watched ? 'fas' : 'far'} fa-heart mr-2`;
+            watchBtn.querySelector('span')?.remove();
+
+            watchBtn.onclick = () => {
+                const set = getWatchlist();
+                if (set.has(auction.id)) set.delete(auction.id); else set.add(auction.id);
+                setWatchlist(set);
+                renderWatch(auction);
+            };
+        };
+
+        const renderMeta = (auction) => {
+            document.title = `Auction - ${auction.title} - CarSocial`;
+            document.getElementById('crumbTitle').textContent = auction.title;
+            document.getElementById('title').textContent = auction.title;
+            document.getElementById('lotNumber').textContent = auction.lotNumber;
+            document.getElementById('location').textContent = auction.location;
+
+            const damageBadge = document.getElementById('damageBadge');
+            damageBadge.textContent = auction.damage;
+            damageBadge.className = damageBadgeClass(auction.damage);
+
+            document.getElementById('year').textContent = String(auction.year);
+            document.getElementById('mileage').textContent = `${auction.mileage.toLocaleString()} km`;
+            document.getElementById('fuel').textContent = auction.fuel;
+            document.getElementById('transmission').textContent = auction.transmission;
+        };
+
+        const renderStatus = (auction) => {
+            const ended = isEnded(auction);
+            const statusBadge = document.getElementById('statusBadge');
+
+            if (ended) {
+                statusBadge.textContent = 'Ended';
+                statusBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20';
+            } else {
+                statusBadge.textContent = 'Live';
+                statusBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20';
+            }
+        };
+
+        const updateTimer = (auction) => {
+            const ended = isEnded(auction);
+            const remaining = auction.endTime - now();
+            const text = ended ? 'Ended' : formatTimeLeft(remaining);
+            document.getElementById('timeLeft').textContent = text;
+            document.getElementById('timeLeftChip').textContent = text;
+        };
+
+        const sync = (auction) => {
+            renderStatus(auction);
+            renderBidPanel(auction);
+            renderHistory(auction);
+            updateTimer(auction);
+        };
+
+        const renderNotFound = () => {
+            document.getElementById('title').textContent = 'Lot not found';
+            document.getElementById('crumbTitle').textContent = 'Not found';
+            document.getElementById('statusBadge').textContent = 'Missing';
+            document.getElementById('statusBadge').className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20';
+            document.getElementById('mainImage').src = 'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1800&q=80';
+            document.getElementById('timeLeft').textContent = '--';
+            document.getElementById('timeLeftChip').textContent = '--';
+            document.getElementById('history').innerHTML = '';
+            document.getElementById('noHistory').classList.remove('hidden');
+            document.getElementById('noHistory').textContent = 'This lot ID is not available in the demo seed.';
+
+            ['watchBtn','bidPlus1','bidPlus2','placeCustom','buyNowBtn','clearLot'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.disabled = true;
+                el.classList.add('opacity-60','cursor-not-allowed');
+            });
+        };
+
+        const main = () => {
+            initDarkMode();
+            initMobileMenu();
+
+            const auctions = seedAuctions();
+            const id = getQueryId();
+            const auction = auctions.find(a => a.id === id) || auctions[0];
+
+            if (!auction) {
+                renderNotFound();
+                return;
+            }
+
+            if (!id) {
+                history.replaceState(null, '', `?id=${encodeURIComponent(auction.id)}`);
+            }
+
+            renderMeta(auction);
+            renderGallery(auction);
+            renderWatch(auction);
+
+            document.getElementById('clearLot').addEventListener('click', () => {
+                const bids = getBidState();
+                delete bids[auction.id];
+                setBidState(bids);
+
+                const purchases = getPurchases();
+                purchases.delete(auction.id);
+                setPurchases(purchases);
+
+                sync(auction);
+            });
+
+            sync(auction);
+            setInterval(() => sync(auction), 1000);
+        };
+
+        main();
+    </script>
+</body>
+</html>

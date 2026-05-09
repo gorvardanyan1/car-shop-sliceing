@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Cancelled - CarSocial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+
+    .hero-gradient { background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%); }
+
+    .status-active { background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%); }
+    .status-pending { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+    .status-expired { background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%); }
+
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%{transform:translateY(0)} 50%{transform:translateY(-8px)} 100%{transform:translateY(0)} }
+  </style>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: { primary: '#3B82F6', secondary: '#1E40AF' } } }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+  <nav class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-lg fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex">
+          <div class="flex-shrink-0 flex items-center">
+            <a href="index.html" class="text-2xl font-bold text-primary dark:text-white flex items-center">
+              <i class="fas fa-car-side mr-2 animate-float"></i>
+              <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">CarSocial</span>
+            </a>
+          </div>
+          <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+            <a href="index.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">Home</a>
+            <a href="archive.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">Car Archive</a>
+            <a href="chat.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">Chat</a>
+            <a href="my-announcements.html" class="border-transparent text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">My Announcements</a>
+            <a href="payments.html" class="border-primary text-gray-900 dark:text-white inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition-colors">Payments</a>
+          </div>
+        </div>
+        <div class="flex items-center">
+          <button id="darkModeToggle" class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-primary focus:outline-none transition-colors" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i>
+          </button>
+          <div class="hidden md:flex md:items-center md:space-x-4 ml-4">
+            <a href="signin.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Sign In</a>
+            <a href="signup.html" class="bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white px-6 py-2 rounded-full text-sm font-medium transition-all shadow-lg hover:shadow-xl">Sign Up</a>
+          </div>
+          <div class="flex items-center sm:hidden ml-4">
+            <button id="mobileMenuBtn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-primary focus:outline-none transition-colors" aria-expanded="false" aria-controls="mobileMenu">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden sm:hidden">
+      <div class="px-2 pt-2 pb-3 space-y-1 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md">
+        <a href="index.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Home</a>
+        <a href="archive.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Car Archive</a>
+        <a href="chat.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Chat</a>
+        <a href="my-announcements.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">My Announcements</a>
+        <a href="payments.html" class="bg-primary text-white block px-3 py-2 rounded-md text-base font-medium">Payments</a>
+        <a href="signin.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Sign In</a>
+        <a href="signup.html" class="text-gray-500 dark:text-gray-300 hover:text-primary dark:hover:text-primary block px-3 py-2 rounded-md text-base font-medium transition-colors">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-24 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+          <div class="p-8 sm:p-10">
+            <div class="flex items-start gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 flex items-center justify-center">
+                <i class="fas fa-circle-xmark text-3xl"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-3">
+                  <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">Payment cancelled</h1>
+                  <span class="bg-gray-900/10 dark:bg-white/10 text-gray-900 dark:text-white text-xs font-semibold px-3 py-1 rounded-full border border-gray-900/10 dark:border-white/10">No charge</span>
+                </div>
+                <p class="mt-2 text-gray-600 dark:text-gray-400">You cancelled the checkout, so your payment wasn’t completed. You can return to plans anytime.</p>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-700/40 border border-gray-200 dark:border-gray-700">
+                <p class="text-sm text-gray-600 dark:text-gray-300">Selected plan</p>
+                <p class="mt-1 font-semibold text-gray-900 dark:text-white">Premium</p>
+              </div>
+              <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-700/40 border border-gray-200 dark:border-gray-700">
+                <p class="text-sm text-gray-600 dark:text-gray-300">Amount</p>
+                <p class="mt-1 font-semibold text-gray-900 dark:text-white">$39.00</p>
+              </div>
+              <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-700/40 border border-gray-200 dark:border-gray-700">
+                <p class="text-sm text-gray-600 dark:text-gray-300">Status</p>
+                <p class="mt-1 font-semibold text-gray-900 dark:text-white">Cancelled</p>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                  <i class="fas fa-lightbulb"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-900 dark:text-white">Tip</p>
+                  <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">If you cancelled by mistake, just go back and try again. Your chosen plan is still available.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+              <a href="payments.html" class="inline-flex items-center justify-center bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white rounded-full px-6 py-3 text-sm font-medium transition-all shadow-lg">Return to plans</a>
+              <a href="index.html" class="inline-flex items-center justify-center border-2 border-primary text-primary hover:bg-primary hover:text-white transition-colors rounded-full px-6 py-3 text-sm font-medium">Back to home</a>
+              <button type="button" class="inline-flex items-center justify-center bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full px-6 py-3 text-sm font-medium hover:opacity-90 transition">Contact support</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const html = document.documentElement;
+    const icon = darkModeToggle?.querySelector('i');
+
+    if (localStorage.getItem('darkMode') === 'true') {
+      html.classList.add('dark');
+      icon?.classList.remove('fa-moon');
+      icon?.classList.add('fa-sun');
+    }
+
+    darkModeToggle?.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      localStorage.setItem('darkMode', isDark);
+      if (icon) {
+        icon.classList.toggle('fa-moon', !isDark);
+        icon.classList.toggle('fa-sun', isDark);
+      }
+    });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  </script>
+</body>
+</html>
